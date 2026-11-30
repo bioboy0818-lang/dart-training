@@ -119,7 +119,8 @@ svg.dart .num{font:800 19px var(--num);fill:#f5f0e2;text-anchor:middle;dominant-
 @media(min-width:760px) and (min-aspect-ratio:5/4){
 #play{max-width:1000px;min-height:400px;padding-inline:28px;column-gap:28px;grid-template-columns:minmax(0,1fr) minmax(300px,380px);grid-template-rows:auto auto minmax(0,1fr);grid-template-areas:"bar bar" "top tm" "stage pad"}
 #play>.bar{grid-area:bar}#pTop{grid-area:top}#play>.stage{grid-area:stage}#play>.tm{grid-area:tm;align-self:end}#pad{grid-area:pad;align-self:start}
-.pad{grid-template-columns:repeat(3,1fr)}.pad>button{height:clamp(44px,9vh,64px)}.pad [data-k]{grid-area:auto}}
+.pad{grid-template-columns:repeat(3,1fr)}.pad>button{height:clamp(44px,9vh,64px)}.pad [data-k]{grid-area:auto}
+.stage .ans{bottom:auto;top:calc(min(100cqw,max(100cqh - 30px,min(100cqh,100cqw - 84px))) - 54px)}}
 [hidden]{display:none!important}
 .gtHome{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;margin-bottom:10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 15px var(--txt);text-decoration:none}
 </style>
