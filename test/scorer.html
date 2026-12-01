@@ -50,6 +50,7 @@ details{border:1px solid var(--line);border-radius:14px;background:var(--panel);
 summary{padding:12px 16px;cursor:pointer;font-weight:600;min-height:44px}
 .hist{padding:0 16px 14px;display:grid;gap:8px;font-size:14px}
 .hist div{border-top:1px solid var(--line);padding-top:8px}.hist span{color:var(--mut);font-size:13px}
+.hclr{padding:0 16px 14px}.hclr button{width:100%;color:var(--red);border-color:var(--red);background:transparent}
 .credit{font-size:14px;color:var(--mut);text-align:center;margin:24px 0 0;padding-top:12px;border-top:1px solid var(--line)}
 /* ---------- 比賽畫面 ---------- */
 #play{height:100%;max-width:520px;margin:0 auto;background:var(--board);color:var(--cream);padding-block:max(8px,env(safe-area-inset-top,0px)) max(10px,env(safe-area-inset-bottom,0px));padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:6px;position:relative}
@@ -148,7 +149,7 @@ summary{padding:12px 16px;cursor:pointer;font-weight:600;min-height:44px}
     <div><div class="lab">賽制</div><div class="fmt"><div class="seg" id="sFmt"></div><div class="arw"><button type="button" id="lPrev" aria-label="減少 Leg 數">−</button><em id="lVal"></em><button type="button" id="lNext" aria-label="增加 Leg 數">＋</button></div></div><p class="note" id="fmtNote"></p></div>
     <div><div class="lab"><span>選手（1–4 人）</span><small>點名字可修改</small></div><div class="pls" id="pls"></div></div>
     <div><div class="lab">計分方式</div><div class="seg" id="sMode"></div></div>
-    <div><div class="lab">輸入方式</div><div class="seg" id="sInp"></div><p class="note">鏢靶輸入用於逐鏢；語音輸入只用於 01 每輪總分。</p></div>
+    <div><div class="lab">輸入方式</div><div class="seg" id="sInp"></div><p class="note">鏢靶輸入只用於 01 逐鏢；語音輸入只用於 01 每輪總分。</p></div>
     <div class="row2">
       <div id="hintWrap"><div class="lab">結鏢提示</div><div class="seg" id="sHint"></div></div>
       <div><div class="lab">語音報分</div><div class="seg" id="sCall"></div></div>
@@ -159,7 +160,7 @@ summary{padding:12px 16px;cursor:pointer;font-weight:600;min-height:44px}
       <p class="note">iPhone 可以到「設定 → 輔助使用 → 朗讀內容 → 聲音 → 英文」下載更自然的聲音（例如 Daniel、Serena 增強版），下載後會出現在這個選單。</p></div>
     <button type="button" class="go" id="start">開始</button>
   </div>
-  <details id="histBox"><summary>最近比賽</summary><div class="hist" id="hist"></div></details>
+  <details id="histBox"><summary>最近比賽</summary><div class="hist" id="hist"></div><div class="hclr"><button type="button" id="histClr">清除紀錄</button></div></details>
   <p class="credit">設計者：咪路老師 / Teacher MiLu / ミル先生</p>
 </main>
 
@@ -183,7 +184,7 @@ const S=Object.assign({game:'501',rounds:20,out:'double',in:'open',fmt:'best',le
 const pname=(i,names=S.names)=>(names[i]||'').trim()||T('選手 {0}',i+1);
 function fix(){
   if(!ROUNDS.includes(S.rounds))S.rounds=DEF_R[S.game];
-  if(S.game==='cr')S.mode='dart';
+  if(S.game==='cr'){S.mode='dart';if(S.inp==='board')S.inp='kb'}
   if(S.mode==='turn'&&S.inp==='board')S.inp='kb';
   if(S.mode==='dart'&&S.inp==='voice')S.inp='kb';
   if(S.fmt==='best'&&S.legs%2===0)S.legs++;
@@ -209,7 +210,7 @@ function drawSetup(){
   $('lVal').textContent=S.legs;
   $('fmtNote').textContent=S.fmt==='best'?T('Best of {0}＝最多打 {0} 個 Leg，先贏 {1} 個獲勝',S.legs,(S.legs>>1)+1):T('First to {0}＝先贏 {0} 個 Leg 獲勝',S.legs);
   seg('sMode',[['turn','每輪總分',cr],['dart','逐鏢']],()=>S.mode,v=>S.mode=v);
-  seg('sInp',[['board','鏢靶輸入',S.mode!=='dart'],['kb','鍵盤輸入'],['voice','語音輸入',S.mode!=='turn'||cr]],()=>S.inp,v=>S.inp=v);
+  seg('sInp',[['board','鏢靶輸入',S.mode!=='dart'||cr],['kb','鍵盤輸入'],['voice','語音輸入',S.mode!=='turn'||cr]],()=>S.inp,v=>S.inp=v);
   seg('sHint',[[true,'開'],[false,'關']],()=>S.hint,v=>S.hint=v);
   const vin=S.inp==='voice';
   seg('sCall',[[true,'開',vin],[false,'關']],()=>S.call&&!vin,v=>S.call=v);
@@ -233,6 +234,8 @@ const stepR=d=>{let i=ROUNDS.indexOf(S.rounds)+d;i=(i+ROUNDS.length)%ROUNDS.leng
 $('rPrev').onclick=()=>stepR(-1);$('rNext').onclick=()=>stepR(1);
 const stepL=d=>{S.legs+=S.fmt==='best'?2*d:d;fix();save();drawSetup()};
 $('lPrev').onclick=()=>stepL(-1);$('lNext').onclick=()=>stepL(1);
+$('histClr').onclick=()=>openOv(`<h2>${T('清除最近比賽紀錄？')}</h2><p>${T('這台裝置上的比賽紀錄會全部刪除，無法復原。')}</p><div class="btns"><button type="button" data-a="no" class="pri">${T('取消')}</button><button type="button" data-a="yes" style="color:#ff9d94;border-color:#ff7d72">${T('清除')}</button></div>`,e=>{
+  const a=e.target.closest('button')?.dataset.a;if(!a)return;closeOv();if(a==='yes'){store(KEY.hist,null);drawHist()}});
 function drawHist(){
   const H=load(KEY.hist,[]);$('histBox').hidden=!H.length;
   $('hist').innerHTML=H.slice(0,10).map(h=>`<div><b>${esc(h.title)}</b> <span>${esc(h.date)}</span><br>${h.rows.map(r=>esc(r)).join('<br>')}</div>`).join('');
@@ -789,7 +792,7 @@ addEventListener('keydown',e=>{
 
 /* ---------- 開始 ---------- */
 $('start').onclick=()=>{store(KEY.live,null);startMatch()};
-$('resumeGo').onclick=()=>{const lv=load(KEY.live,null);if(!lv)return drawSetup();G=lv;G.U??=[];G.D??=[];G.lock=null;G.ent='';showPlay()};
+$('resumeGo').onclick=()=>{const lv=load(KEY.live,null);if(!lv)return drawSetup();G=lv;if(G.game==='cr'&&G.inp==='board')G.inp='kb';G.U??=[];G.D??=[];G.lock=null;G.ent='';showPlay()};
 $('ov').onclick=e=>{if(e.target===$('ov')&&$('box').querySelector('[data-a="stay"]'))closeOv()};
 if(window.speechSynthesis)speechSynthesis.getVoices();
 fix();I18N.dom();drawSetup();
