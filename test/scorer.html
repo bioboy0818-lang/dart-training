@@ -134,13 +134,76 @@ summary{padding:12px 16px;cursor:pointer;font-weight:600;min-height:44px}
 .toast{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);background:#000d;color:#fff;border-radius:14px;padding:12px 22px;font:800 26px var(--txt);pointer-events:none;z-index:5;text-align:center}
 .toast.bust{color:#ff9d94}.toast.win{color:#7fe0a6}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}.shake{animation:shake .25s 2}
+/* ---------- 比賽／練習切換、練習項目 ---------- */
+#sKind{margin-bottom:14px;background:var(--line);padding:3px;border-radius:12px;gap:3px}
+#sKind button{min-height:46px;font-size:17px;font-weight:800;border:0;background:transparent}
+#sKind button.on{background:var(--ink);color:var(--bg)}
+.pms{display:grid;gap:6px}
+.pm{display:block;text-align:left;padding:7px 12px;width:100%;font-weight:400}
+.pm .t{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.pm .t b{font-size:16px;font-weight:800}.pm .t small{font-size:12px;color:var(--mut);font-weight:600;flex:none}
+.pm .d{display:block;font-size:13px;color:var(--mut)}
+.pm.sel{border:2px solid var(--ink);padding:6px 11px}
+.rbtn{background:transparent!important;border-style:dashed!important;min-height:38px;font-size:14px;width:100%;color:var(--mut)!important}
+.bb{display:flex;gap:5px;flex:none}
+#play .bar button.rule{border-color:var(--gold);color:var(--gold)}
+/* ---------- 練習畫面 ---------- */
+.tgt{border:2px solid var(--gold);border-radius:14px;text-align:center;padding:2px 6px}
+.tgt span{font-size:13px;color:var(--dmut)}.tgt b{display:block;font:800 clamp(54px,11vh,92px)/1.05 var(--num);color:#fff}
+.tgt small{display:block;font-size:13px;color:var(--gold);font-weight:700;min-height:18px}
+.prog{display:grid;grid-template-columns:repeat(11,1fr);gap:3px}.prog i{font:700 14px/24px var(--num);font-style:normal;text-align:center;border-radius:5px;background:#1f2721;color:var(--dmut)}.prog i.ok{background:var(--green);color:#fff}.prog i.now{background:var(--gold);color:#17130d}
+.st3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;font-size:12px;color:var(--dmut)}.st3 div{border:1px solid var(--dline);border-radius:10px;padding:2px 4px}.st3 b{display:block;font:800 22px/1.1 var(--num);color:#fff}
+.dts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.dts div{border:2px dashed var(--dline);border-radius:10px;text-align:center;font:800 17px/38px var(--txt);color:#fff;min-height:42px}.dts div.h{border:2px solid var(--green);color:#7fe0a6}.dts div.m{border:2px solid #7a3a3a;color:#e08a8a}.dts div.a{border:2px solid var(--gold)}
+.hm{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#play .hm button{height:100%;min-height:90px;border-radius:16px;font:800 clamp(28px,5vh,42px) var(--txt);color:#fff}
+#play .hm .miss{background:#5b2626;border-color:#7a3a3a}#play .hm .hit{background:var(--green);border-color:var(--green)}
+.pnote{font-size:12px;color:var(--dmut);text-align:center}
+/* ---------- 練習結果 ---------- */
+.res{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px;padding-top:6px}
+.res .sub{text-align:center;color:var(--dmut);font-weight:600}
+.res .big{font:800 clamp(64px,13vh,100px)/1 var(--num);text-align:center;color:#fff}
+.res .best{text-align:center;color:var(--gold);font-weight:800}
+.chart{display:flex;align-items:flex-end;gap:2px;height:90px;border-bottom:1px solid var(--dline);flex:none}
+.chart i{flex:1;background:var(--green);border-radius:2px 2px 0 0;min-height:3px}.chart i.z{background:#a34040}
+.chl{display:flex;gap:2px;font:600 10px var(--num);color:var(--dmut)}.chl span{flex:1;text-align:center;overflow:hidden}
+.lst{font-size:14px;color:var(--dmut);line-height:1.8}.lst b{color:#fff;font:800 17px var(--num)}
+.res .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:8px}
+#play .res .two button{min-height:54px;font-size:17px}
+#play .res .two button.pri{background:var(--gold);border-color:var(--gold);color:#17130d;font-weight:800}
+/* ---------- 規則說明 ---------- */
+.box.rule{text-align:left}.box.rule h2{text-align:left}
+.box.rule ol{margin:0;padding-left:22px;line-height:1.65;font-size:15px}
+.box.rule .fo{color:var(--gold);font-weight:700;margin:0 0 8px}
+.box.rule p{margin:8px 0 0;font-size:14px;color:var(--dmut)}.box.rule p b{color:#fff}
+/* ---------- 最近比賽、場次分析 ---------- */
+.hist .hi{cursor:pointer;display:flex;gap:8px;align-items:center}.hist .hi .ar{font:800 24px var(--num);color:var(--mut)}
+.hist .old{opacity:.55}
+body.anaing{background:var(--board)}
+#ana{max-width:520px;margin:0 auto;min-height:100%;background:var(--board);color:var(--cream);padding:max(8px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 28px max(12px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:8px}
+#ana button{background:#1f2721;color:var(--cream);border-color:var(--dline)}
+#ana button.on{background:var(--cream);color:var(--board);border-color:var(--cream)}
+#ana .bar button{min-height:40px;font-size:14px;padding:0 12px;flex:none}
+.tabs2{display:flex;gap:5px}.tabs2 button{flex:1;min-height:38px;font-size:14px;padding:0 4px}
+.at{border-collapse:collapse;width:100%;font-size:14px}.at th,.at td{padding:5px 6px;border-bottom:1px solid var(--dline);text-align:center}.at th{color:var(--dmut);font-weight:600;text-align:left}.at td{font:800 19px var(--num);color:#fff}.at thead td{font:800 14px var(--txt)}
+.sec{font-size:14px;color:var(--gold);font-weight:700;margin-top:6px}
+.lgl{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;font-size:14px;align-items:center}.lgl span{color:var(--dmut)}.lgl b{font-weight:700;color:#fff}
+.dist{display:grid;gap:4px 8px;font-size:12px;color:var(--dmut);align-items:center}
+.dist .bw{display:flex;align-items:center;gap:4px}.dist .bw i{display:block;height:12px;border-radius:3px;min-width:2px}.dist .bw em{font:700 13px var(--num);font-style:normal;color:#fff}
+.rt{border-collapse:collapse;width:100%;text-align:center}
+.rt th{font:600 12px var(--txt);color:var(--dmut);padding:4px 2px;border-bottom:1px solid var(--dline)}
+.rt td{padding:3px 2px;border-bottom:1px solid #222b24;vertical-align:top}
+.rt td b{display:block;font:800 19px/1.1 var(--num);color:#fff}.rt td small{display:block;font:600 12px var(--num);color:var(--dmut)}.rt td em{display:block;font:600 11px var(--num);color:#8f9a90;font-style:normal}
+.rt td.r{color:var(--dmut);font:600 13px var(--num);vertical-align:middle}.rt td.co b{color:var(--gold)}.rt td.x b{color:#ff9d94}
+.dbl{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;font-size:11px;color:var(--dmut)}
+.dbl div{border-radius:6px;padding:2px 0;background:#1f2721}.dbl b{display:block;font:800 15px var(--num);color:#fff}.dbl .g{background:#1d5a35}.dbl .r{background:#5b2626}
+.anote{font-size:12px;color:var(--dmut)}
 </style>
 </head>
 <body>
 <main class="view" id="setup">
   <div class="top"><a href="index.html">‹ 首頁</a><h1>硬靶計分</h1></div>
   <div class="resume" id="resume" hidden><div id="resumeTxt"></div><button type="button" id="resumeGo">繼續上一場</button></div>
-  <div class="fields">
+  <div class="seg" id="sKind"></div>
+  <div class="fields" id="mFields">
     <div><div class="lab">遊戲</div><div class="seg" id="sGame"></div></div>
     <div><div class="lab"><span>回合數</span><small id="rDef"></small></div>
       <div class="arw"><button type="button" id="rPrev" aria-label="減少回合數">‹</button><em id="rVal"></em><button type="button" id="rNext" aria-label="增加回合數">›</button></div></div>
@@ -160,15 +223,18 @@ summary{padding:12px 16px;cursor:pointer;font-weight:600;min-height:44px}
       <p class="note">iPhone 可以到「設定 → 輔助使用 → 朗讀內容 → 聲音 → 英文」下載更自然的聲音（例如 Daniel、Serena 增強版），下載後會出現在這個選單。</p></div>
     <button type="button" class="go" id="start">開始</button>
   </div>
+  <div class="fields" id="pFields" hidden></div>
   <details id="histBox"><summary>最近比賽</summary><div class="hist" id="hist"></div><div class="hclr"><button type="button" id="histClr">清除紀錄</button></div></details>
   <p class="credit">設計者：咪路老師 / Teacher MiLu / ミル先生</p>
 </main>
 
 <section id="play" hidden></section>
+<section id="ana" hidden></section>
 <div class="ov" id="ov" hidden><div class="box" id="box"></div></div>
 
 <script src="i18n.js"></script>
 <script src="lang-scorer.js"></script>
+<script src="lang-scorer-more.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const STORE=document.documentElement.dataset.store||'gt';
@@ -222,7 +288,7 @@ function drawSetup(){
   const lv=load(KEY.live,null);
   $('resume').hidden=!lv;
   if(lv)$('resumeTxt').innerHTML=T('有一場還沒打完：')+'<b>'+esc((lv.game==='cr'?'Cricket':lv.game)+'・'+lv.P.map(p=>p.name).join(' vs '))+'</b>';
-  drawHist();
+  drawHist();drawKind();
 }
 $('sVoice').onchange=e=>{S.voice=e.target.value;save();speak('one hundred and eighty')};
 $('vTry').onclick=()=>speak('one hundred and eighty');
@@ -238,7 +304,8 @@ $('histClr').onclick=()=>openOv(`<h2>${T('清除最近比賽紀錄？')}</h2><p>
   const a=e.target.closest('button')?.dataset.a;if(!a)return;closeOv();if(a==='yes'){store(KEY.hist,null);drawHist()}});
 function drawHist(){
   const H=load(KEY.hist,[]);$('histBox').hidden=!H.length;
-  $('hist').innerHTML=H.slice(0,10).map(h=>`<div><b>${esc(h.title)}</b> <span>${esc(h.date)}</span><br>${h.rows.map(r=>esc(r)).join('<br>')}</div>`).join('');
+  $('hist').innerHTML=H.map((h,i)=>h.log?`<div class="hi" data-i="${i}" role="button" tabindex="0"><div style="flex:1"><b>${esc(h.title)}</b> <span>${esc(h.date)}${h.mode?'・'+esc(T(h.mode==='dart'?'逐鏢':'每輪總分')):''}</span><br>${h.rows.map(r=>esc(r)).join('<br>')}</div><span class="ar">›</span></div>`
+    :`<div class="old"><b>${esc(h.title)}</b> <span>${esc(h.date)}</span><br>${h.rows.map(r=>esc(r)).join('<br>')}<br><span>${T('舊紀錄，沒有得分明細')}</span></div>`).join('');
 }
 
 /* ---------- 結鏢路線（沿用結鏢訓練的算法；靶為 S-BULL 25／D-BULL 50） ---------- */
@@ -502,6 +569,8 @@ function undo(){
   const s=G.U.pop();if(!s)return;const U=G.U;G=JSON.parse(s);G.U=U;G.lock=null;closeOv();persist();drawPlay();
 }
 const persist=()=>store(KEY.live,G);
+/* 成績分析用：記下每一輪（逐鏢則含每一鏢） */
+const LOG=t=>{G.log??=[];(G.log[G.leg-1]??={turns:[],w:null}).turns.push(t)};
 const rLimit=()=>G.rounds&&G.turnNo>=G.rounds*G.P.length;
 const curRound=()=>Math.min(Math.floor(G.turnNo/G.P.length)+1,G.rounds||1e9);
 const impossible=new Set([163,166,169,172,173,175,176,178,179]);
@@ -536,6 +605,7 @@ function commit01(pts,n,kind,att=0,hit=0,inn=null){
   if(G.inn==='double'&&!L.in&&pts>0&&G.mode==='turn')L.in=true;
   L.rem-=pts;L.darts+=n;L.pts+=pts;L.turns++;L.last=kind==='bust'?'X':pts;
   if(L.turns<=3){L.f9p+=pts;L.f9d+=n;st.f9p+=pts;st.f9d+=n}
+  LOG({p,s:pts,r:L.rem,k:kind,n,d:G.mode==='dart'?G.D.map(x=>x.l):null});
   st.pts+=pts;st.darts+=n;st.coAtt+=att;st.coHit+=hit;
   if(pts===180)st.t180++;else if(pts>=140)st.t140++;else if(pts>=100)st.t100++;
   G.D=[];G.ent='';G.lock=null;G.turnNo++;
@@ -600,6 +670,7 @@ function submitCr(){
   const n=r.win?G.D.length:3;
   me.darts+=n;me.marks+=r.marks;me.turns++;me.last=r.marks;st.darts+=n;st.marks+=r.marks;
   if(r.marks>=9)st.t180++;
+  LOG({p,s:r.marks,pt:r.pts,k:r.win?'out':null,n,d:G.D.map(x=>x.l)});
   G.D=[];G.lock=null;G.turnNo++;
   if(r.win){say('game shot');return legWon(p)}
   say(r.marks?r.marks===1?'one mark':words(r.marks)+' marks':'no score');
@@ -609,6 +680,7 @@ function submitCr(){
 /* ---------- Leg 結束 ---------- */
 function legWon(p){
   const pl=G.P[p];pl.legs++;pl.st.legs++;
+  if(G.log?.[G.leg-1])G.log[G.leg-1].w=p;
   if(G.game!=='cr'){const d=G.L[p].darts;if(!pl.st.best||d<pl.st.best)pl.st.best=d}
   persist();
   if(pl.legs>=G.need)return matchEnd(p);
@@ -643,14 +715,14 @@ function matchEnd(w){
   const{rows,P}=statRows();
   const title=(G.game==='cr'?'Cricket':G.game)+'・'+(G.fmt==='best'?'Best of ':'First to ')+G.legs;
   const H=load(KEY.hist,[]);
-  H.unshift({title,date:new Date().toLocaleString(),rows:P.map((p,i)=>`${p.name}：${p.legs} Leg${i===w?' 🏆':''}　${G.game==='cr'?'MPR '+f1(p.st.marks/(p.st.darts/3)):T('平均')+' '+f1(p.st.pts/p.st.darts*3)}`)});
+  H.unshift({v:2,game:G.game,out:G.out,inn:G.inn,mode:G.mode,w,P:P.map(p=>({name:p.name,legs:p.legs,st:p.st})),log:G.log||[],title,date:new Date().toLocaleString(),rows:P.map((p,i)=>`${p.name}：${p.legs} Leg${i===w?' 🏆':''}　${G.game==='cr'?'MPR '+f1(p.st.marks/(p.st.darts/3)):T('平均')+' '+f1(p.st.pts/p.st.darts*3)}`)});
   store(KEY.hist,H.slice(0,30));store(KEY.live,null);
   const tbl=`<table><thead><tr><th></th>${P.map((p,i)=>`<td>${esc(p.name)}</td>`).join('')}</tr></thead><tbody>
     <tr><th>Leg</th>${P.map(p=>`<td>${p.legs}</td>`).join('')}</tr>
     ${rows.map(([l,f])=>`<tr><th>${T(l)}</th>${P.map(p=>`<td>${f(p)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-  openOv(`<h2>🏆 ${T('{0} 獲勝！',esc(P[w].name))}</h2><p>${esc(title)}</p>${tbl}<div class="btns"><button type="button" class="pri" data-a="again">${T('再來一場')}</button><button type="button" data-a="setup">${T('回設定')}</button></div>`,e=>{
+  openOv(`<h2>🏆 ${T('{0} 獲勝！',esc(P[w].name))}</h2><p>${esc(title)}</p>${tbl}<div class="btns"><button type="button" class="pri" data-a="again">${T('再來一場')}</button><button type="button" data-a="ana">${T('看成績分析')}</button><button type="button" data-a="setup">${T('回設定')}</button></div>`,e=>{
     const a=e.target.closest('button')?.dataset.a;if(!a)return;closeOv();
-    if(a==='again')startMatch();else toSetup();
+    if(a==='again')startMatch();else if(a==='ana'){toSetup();openAna(0)}else toSetup();
   });
 }
 
@@ -708,13 +780,13 @@ function slots(){
 }
 function drawPlay(){
   if(!G)return;
-  const cr=G.game==='cr',bar=`<div class="bar"><button type="button" id="bEnd">‹ ${T('結束')}</button><span>${cr?'Cricket':G.game}・${G.fmt==='best'?'Best of':'First to'} ${G.legs}・Leg <b>${G.leg}</b>・R <b>${curRound()}</b>${G.rounds?'/'+G.rounds:''}</span><button type="button" id="bUndo">${T('復原')}</button></div>`;
+  const cr=G.game==='cr',bar=`<div class="bar"><button type="button" id="bEnd">‹ ${T('結束')}</button><span>${cr?'Cricket':G.game}・${G.fmt==='best'?'Best of':'First to'} ${G.legs}・Leg <b>${G.leg}</b>・R <b>${curRound()}</b>${G.rounds?'/'+G.rounds:''}</span><span class="bb"><button type="button" id="bRule" class="rule">${T('規則')}</button><button type="button" id="bUndo">${T('復原')}</button></span></div>`;
   let mid='';
   if(cr)mid=crTable()+slots();
   else if(G.mode==='dart')mid=hintBox()+slots();
   else{const L=G.L[G.cur];mid=hintBox()+`<div class="info"><div>${T('本 Leg 鏢數')}<b>${L.darts}</b></div><div>${T('前 9 鏢平均')}<b>${f1(L.f9p/L.f9d*3)}</b></div></div>`}
   $('play').innerHTML=bar+cards()+mid+'<div id="inp"></div>';
-  $('bEnd').onclick=askEnd;$('bUndo').onclick=undo;
+  $('bEnd').onclick=askEnd;$('bUndo').onclick=undo;$('bRule').onclick=()=>showRules(G.game==='cr'?'cr':'01');
   drawInput();
   if(vUse()&&$('ov').hidden)vListen();
 }
@@ -795,7 +867,7 @@ $('start').onclick=()=>{store(KEY.live,null);startMatch()};
 $('resumeGo').onclick=()=>{const lv=load(KEY.live,null);if(!lv)return drawSetup();G=lv;if(G.game==='cr'&&G.inp==='board')G.inp='kb';G.U??=[];G.D??=[];G.lock=null;G.ent='';showPlay()};
 $('ov').onclick=e=>{if(e.target===$('ov')&&$('box').querySelector('[data-a="stay"]'))closeOv()};
 if(window.speechSynthesis)speechSynthesis.getVoices();
-fix();I18N.dom();drawSetup();
 </script>
+<script src="scorer-more.js"></script>
 </body>
 </html>
