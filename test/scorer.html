@@ -32,6 +32,7 @@ h1{font:800 27px/1.2 var(--txt);margin:0}
 .lab small{font-weight:400;color:var(--mut);font-size:13px}
 .seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{flex:1 1 0;min-width:fit-content;padding:4px 8px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vsel{display:flex;gap:6px}.vsel select{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 15px var(--txt);padding:0 8px}.vsel button{flex:none;padding:0 16px}
 .arw{display:flex;align-items:center;gap:6px}.arw button{width:48px;padding:0;font-size:22px;font-weight:800}
 .arw em{font:800 28px/1 var(--num);font-style:normal;min-width:64px;text-align:center}
 .fmt{display:flex;gap:8px;align-items:center}.fmt .seg{flex:1}
@@ -92,7 +93,6 @@ summary{padding:12px 16px;cursor:pointer;font-weight:600;min-height:44px}
 .tier.t1{background:#182019;border:1px solid #2b352d}.tier.t2{background:#2a1918;border:1px solid #5a2e2b}.tier.t3{background:#142619;border:1px solid #2c5a3b}
 #play .tier button{min-height:0;height:100%;padding:0;border-radius:8px;background:#0f1310;border-color:#2b352d;color:#fff;font:800 clamp(18px,3.2vh,24px)/1 var(--num);display:flex;flex-direction:column;align-items:center;justify-content:center}
 .kbd.cr .tier{grid-template-columns:repeat(6,1fr);gap:5px}
-#play .kbd.cr .tier button{font-size:clamp(24px,4.4vh,32px)}
 .dots{display:flex;gap:2px;height:4px;margin-top:2px}.dots i{width:4px;height:4px;border-radius:50%}
 .t2 .dots i{background:#e5534b}.t3 .dots i{background:#3fbf6f}
 .bl{display:flex;gap:5px}#play .bl button{flex:1;min-height:46px;font:600 14px var(--txt);padding:0 2px}
@@ -103,16 +103,19 @@ summary{padding:12px 16px;cursor:pointer;font-weight:600;min-height:44px}
 .stage svg{height:100%;width:auto;max-width:100%;display:block;touch-action:manipulation}
 .stage svg [data-m],.stage svg [data-b]{cursor:pointer}
 .stage svg [data-m]:active,.stage svg [data-b]:active{filter:brightness(1.6)}
-.micwrap{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
-#play button.big{width:min(170px,26vh);height:min(170px,26vh);border-radius:50%;background:#5a2a7a;border:4px solid #b07ad6;box-shadow:0 0 0 12px #5a2a7a33;color:#fff;font:700 16px var(--txt);display:grid;place-content:center;gap:2px}
-#play button.big.rec{background:#a3367a;border-color:#ff8fd0;box-shadow:0 0 0 16px #a3367a44}
-.big em{font-size:42px;font-style:normal;line-height:1}
-.heard{font-size:14px;color:var(--dmut);text-align:center;min-height:21px}
+.vbar{display:flex;align-items:center;gap:8px;border:1px solid var(--dline);border-radius:12px;padding:3px 4px 3px 12px;font-size:14px;color:var(--dmut);min-height:46px}
+.vbar span{flex:1;line-height:1.3}.vbar.on{border-color:#7d45a3}.vbar.on span::before{content:"🎤 "}.vbar.hot{border-color:var(--gold)}.vbar.hot span{color:#fff;font-weight:600}.vbar.ng{border-color:#ff7d72}.vbar.ng span{color:#ffb3ab}
+#play .vbar button{min-height:38px;font-size:13px;padding:0 10px;flex:none}
 /* Cricket 標記表 */
 .ct{display:grid;gap:2px 4px;align-items:center;text-align:center}
-.ct .k{font:800 20px/clamp(20px,3.6vh,27px) var(--num);color:var(--gold);background:#1f2721;border-radius:7px}
+.ct{--rh:clamp(25px,4.4vh,40px)}
+.ct .k{font:800 clamp(22px,3.4vh,28px)/var(--rh) var(--num);color:var(--gold);background:#1f2721;border-radius:8px}
 .ct .k.dead{opacity:.35;text-decoration:line-through}
-.ct .m{font:800 20px/clamp(20px,3.6vh,27px) var(--num);color:#fff}
+.ct .m{height:var(--rh);display:flex;align-items:center;justify-content:center}
+.ct .m svg{height:82%;width:auto;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round}
+.cr-cards .card .v{font-size:clamp(30px,5.4vh,46px)}
+.slots.cr div{min-height:38px;line-height:34px}
+#play .kbd.cr .tier button{font-size:clamp(20px,3.4vh,28px);min-height:32px}
 .ct .h{font-size:11px;font-weight:700;border-radius:6px;color:#fff;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:0 3px}
 /* 覆蓋視窗 */
 .ov{position:fixed;inset:0;background:#000b;display:grid;place-items:center;padding:16px;z-index:9}
@@ -151,6 +154,9 @@ summary{padding:12px 16px;cursor:pointer;font-weight:600;min-height:44px}
       <div><div class="lab">語音報分</div><div class="seg" id="sCall"></div></div>
     </div>
     <p class="note" id="callNote" style="margin-top:-8px">選「語音輸入」時，不開啟語音報分。</p>
+    <div id="voiceWrap"><div class="lab">報分聲音</div><div class="vsel"><select id="sVoice" aria-label="報分聲音"></select><button type="button" id="vTry">試聽</button></div>
+      <div class="lab" style="margin-top:10px">語速</div><div class="seg" id="sRate"></div>
+      <p class="note">iPhone 可以到「設定 → 輔助使用 → 朗讀內容 → 聲音 → 英文」下載更自然的聲音（例如 Daniel、Serena 增強版），下載後會出現在這個選單。</p></div>
     <button type="button" class="go" id="start">開始</button>
   </div>
   <details id="histBox"><summary>最近比賽</summary><div class="hist" id="hist"></div></details>
@@ -173,7 +179,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 /* ---------- 設定 ---------- */
 const ROUNDS=[10,15,20,25,30,35,40,45,50,0];             // 0＝Free（無限回合）
 const DEF_R={301:15,501:20,701:30,cr:20};
-const S=Object.assign({game:'501',rounds:20,out:'double',in:'open',fmt:'best',legs:3,names:['',''],mode:'turn',inp:'kb',hint:true,call:true},load(KEY.set,{}));
+const S=Object.assign({game:'501',rounds:20,out:'double',in:'open',fmt:'best',legs:3,names:['',''],mode:'turn',inp:'kb',hint:true,call:true,voice:'',rate:1},load(KEY.set,{}));
 const pname=(i,names=S.names)=>(names[i]||'').trim()||T('選手 {0}',i+1);
 function fix(){
   if(!ROUNDS.includes(S.rounds))S.rounds=DEF_R[S.game];
@@ -207,6 +213,9 @@ function drawSetup(){
   seg('sHint',[[true,'開'],[false,'關']],()=>S.hint,v=>S.hint=v);
   const vin=S.inp==='voice';
   seg('sCall',[[true,'開',vin],[false,'關']],()=>S.call&&!vin,v=>S.call=v);
+  $('voiceWrap').hidden=!(S.call&&!vin)||!window.speechSynthesis;
+  fillVoices();
+  seg('sRate',[[.85,'慢'],[1,'標準'],[1.15,'快']],()=>S.rate,v=>S.rate=v);
   $('pls').innerHTML=S.names.map((n,i)=>`<div class="pl"><i style="background:var(--p${i})"></i><input data-i="${i}" value="${esc(n)}" placeholder="${esc(T('選手 {0}',i+1))}" maxlength="12" aria-label="${esc(T('選手 {0} 名字',i+1))}">${S.names.length>1?`<button type="button" data-x="${i}" aria-label="${esc(T('移除選手'))}">×</button>`:'<span style="width:8px"></span>'}</div>`).join('')
     +(S.names.length<4?`<button type="button" class="add" id="addP">＋ ${T('新增選手')}</button>`:'');
   const lv=load(KEY.live,null);
@@ -214,6 +223,8 @@ function drawSetup(){
   if(lv)$('resumeTxt').innerHTML=T('有一場還沒打完：')+'<b>'+esc((lv.game==='cr'?'Cricket':lv.game)+'・'+lv.P.map(p=>p.name).join(' vs '))+'</b>';
   drawHist();
 }
+$('sVoice').onchange=e=>{S.voice=e.target.value;save();speak('one hundred and eighty')};
+$('vTry').onclick=()=>speak('one hundred and eighty');
 $('pls').oninput=e=>{const i=e.target.dataset.i;if(i!=null){S.names[i]=e.target.value;save()}};
 $('pls').onclick=e=>{const x=e.target.closest('[data-x]');
   if(x){S.names.splice(+x.dataset.x,1);save();drawSetup();return}
@@ -295,24 +306,91 @@ function hintFor(rem,d,out){
 }
 
 /* ---------- 語音報分 ---------- */
+const enVoices=()=>window.speechSynthesis?speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)):[];
+function fillVoices(){
+  const el=$('sVoice');if(!el)return;const L=enVoices();
+  el.innerHTML=`<option value="">${esc(T('自動（英國腔優先）'))}</option>`+L.map(v=>`<option value="${esc(v.voiceURI)}"${v.voiceURI===S.voice?' selected':''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('');
+}
+if(window.speechSynthesis)speechSynthesis.addEventListener?.('voiceschanged',fillVoices);
 const UN=['','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
 const TE=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
 const words=n=>n===0?'no score':n>=100?'one hundred'+(n%100?' and '+words(n%100):''):n<20?UN[n]:TE[n/10|0]+(n%10?'-'+UN[n%10]:'');
-let VOICE=null;
-function say(txt){
-  if(!G||!G.call||!window.speechSynthesis)return;
+function speak(txt){
+  if(!window.speechSynthesis)return;
   try{
     speechSynthesis.cancel();
-    const u=new SpeechSynthesisUtterance(txt);u.lang='en-GB';u.rate=1;
-    VOICE??=speechSynthesis.getVoices().find(v=>/^en[-_]GB/i.test(v.lang))||speechSynthesis.getVoices().find(v=>/^en/i.test(v.lang))||null;
-    if(VOICE)u.voice=VOICE;
+    const u=new SpeechSynthesisUtterance(txt),L=enVoices();u.lang='en-GB';u.rate=S.rate||1;
+    const v=L.find(x=>x.voiceURI===S.voice)||L.find(x=>/^en[-_]GB/i.test(x.lang))||L[0];
+    if(v){u.voice=v;u.lang=v.lang}
     speechSynthesis.speak(u);
   }catch(e){}
 }
+const say=txt=>{if(G&&G.call)speak(txt)};
 
-/* ---------- 語音輸入（按住說話，放開後確認） ---------- */
+/* ---------- 語音輸入：比賽中麥克風持續開著，直接用英文說分數（沿用硬靶報分訓練的收音引擎） ---------- */
 const SRC=window.SpeechRecognition||window.webkitSpeechRecognition;
 const VOK=!!SRC&&isSecureContext&&location.protocol!=='file:';
+let AC=null;
+function ctx(){try{AC??=new(window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume().catch(()=>{})}catch(e){}return AC}
+let HUM=null;   /* 音效全程開著（極小聲的低音），iPhone 斷線才接得回來 */
+function hum(){const a=ctx();if(!a||HUM)return;try{const o=a.createOscillator(),g=a.createGain();o.frequency.value=40;g.gain.value=.002;o.connect(g).connect(a.destination);o.start();HUM=o}catch(e){}}
+const ANDROID=/Android/.test(navigator.userAgent);
+const VERR={'not-allowed':'沒有麥克風權限，請到網站設定改成允許','service-not-allowed':'系統不允許語音服務，請確認已開啟聽寫','audio-capture':'找不到麥克風','language-not-supported':'這支裝置不支援英文辨識'};
+const V={on:false,rec:null,live:false,err:'',bad:false,res:[],base:0,skip:-1,mode:'',last:'',cb:null,tries:0,renew:0,since:0,tm:0,
+  open(){if(this.on)return;this.on=true;this.err='';this.bad=false;this.tries=this.renew=0;hum();this.run()},
+  run(){clearTimeout(this.tm);if(!this.on)return;
+    const old=this.rec,r=this.make();this.rec=r;this.live=false;this.res=[];this.base=0;this.skip=-1;this.since=performance.now();
+    if(old)try{old.abort()}catch(e){}
+    r._t=performance.now();try{r.start()}catch(e){this.rec=null;this.again()}},
+  again(){if(!this.on||document.hidden)return;if(this.tries>=6){this.bad=true;return}this.tm=setTimeout(()=>this.run(),[0,300,800,1500,2500,4000][this.tries++])},
+  manual(){hum();this.err='';this.bad=false;this.tries=this.renew=0;this.on=true;this.run()},
+  make(){
+    const r=new SRC();r.lang='en-US';r.interimResults=true;r.continuous=true;r.maxAlternatives=5;
+    const mine=()=>this.rec===r;
+    r.onstart=()=>{if(mine()){this.live=true;this.since=performance.now()}};
+    r.onerror=e=>{r._err=e.error};
+    r.onend=()=>{if(!mine())return;
+      this.rec=null;this.live=false;this.res=[];this.base=0;this.skip=-1;
+      if(!this.on)return;
+      if(VERR[r._err]){this.on=false;this.err=T(VERR[r._err]);this.cb?.fail?.();return}
+      if(performance.now()-r._t>4000)this.tries=0;
+      this.again()};
+    r.onresult=e=>{if(!mine())return;
+      this.res=[...e.results].map(x=>({t:x[0].transcript.trim(),f:x.isFinal,a:[...Array(x.length).keys()].slice(1).map(k=>x[k].transcript.trim())}));
+      if(!this.res.some(x=>x.t))return;
+      r._heard=true;this.bad=false;this.tries=this.renew=0;
+      if(!this.cb)return;
+      const P=[];let alts=[];
+      const s=this.skip>=0?this.res[this.skip]:null;
+      if(s&&s.t!==this.last){
+        if(this.mode==='soft')P.push(s.t);
+        else if(this.mode==='drop'){if(s.t.startsWith(this.last)){const x=s.t.slice(this.last.length).trim();if(x)P.push(x)}}
+        else if(this.res.length<=this.base){this.cb.stale();return}
+      }
+      for(let k=this.base;k<this.res.length;k++){
+        let t=this.res[k].t;
+        if(ANDROID&&k>0&&this.res[k-1].t&&t.startsWith(this.res[k-1].t+' ')&&k===this.base)t=t.slice(this.res[k-1].t.length).trim();
+        if(!t)continue;
+        if(ANDROID&&P.length&&t.startsWith(P[P.length-1]))P[P.length-1]=t;else P.push(t);
+        alts=this.res[k].a;
+      }
+      if(P.length)this.cb.text(P,P.length===1?alts:[]);
+    };
+    return r;
+  },
+  mark(mode){const n=this.res.length;this.base=n;this.mode=mode;this.skip=n&&!this.res[n-1].f?n-1:-1;this.last=n?this.res[n-1].t:''},
+  listen(cb){this.cb=cb;this.mark('stale');this.since=performance.now()},
+  mute(){this.cb=null},
+  close(){this.on=false;this.cb=null;this.live=false;clearTimeout(this.tm);const r=this.rec;this.rec=null;this.res=[];this.base=0;this.skip=-1;if(r)try{r.abort()}catch(e){}}
+};
+/* 開了收音卻從沒聽到任何字：主動換新的，最多 3 次 */
+setInterval(()=>{
+  if(!V.on||!V.live||!V.cb||document.hidden||V.rec?._heard)return;
+  if(performance.now()-V.since<8000)return;
+  if(V.renew>=3){V.bad=true;return}
+  V.renew++;V.run();
+},500);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&V.on){const c=V.cb;V.close();V.cb=c}});
 const W={one:1,won:1,two:2,to:2,too:2,three:3,tree:3,free:3,four:4,for:4,fore:4,five:5,six:6,sex:6,seven:7,eight:8,ate:8,nine:9,
   ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,
   twenty:20,thirty:30,dirty:30,forty:40,fourty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90,zero:0,oh:0};
@@ -355,30 +433,47 @@ function parseVoice(t){
   const z=parseZh(t);if(z!=null&&z<=180)return z;
   const e=parseEn(t);return e!=null&&e<=180?e:null;
 }
-let REC=null;
-function micStart(){
-  if(!VOK){msgDisp(T('這個瀏覽器不支援語音輸入，請改用鍵盤'),true);return}
-  if(REC)return;
-  const r=new SRC();REC=r;r.lang={zh:'zh-TW',en:'en-US',ja:'ja-JP'}[I18N.lang]||'en-US';r.interimResults=true;r.continuous=true;r.maxAlternatives=3;
-  G.vtxt='';G.vval=null;r._txt='';
-  r.onresult=e=>{let t='';const alt=[];for(const x of e.results){t+=x[0].transcript;for(let k=1;k<x.length;k++)alt.push(x[k].transcript)}
-    r._txt=t.trim();let v=parseVoice(r._txt);if(v==null)for(const a of alt){v=parseVoice(a);if(v!=null)break}
-    G.vtxt=r._txt;if(v!=null){G.vval=v;G.ent=String(v)}voiceUpdate()};
-  r.onerror=e=>{r._err=e.error};
-  r.onend=()=>{if(REC===r)REC=null;
-    if(r._err==='not-allowed'||r._err==='service-not-allowed')msgDisp(T('沒有麥克風權限，請到網站設定改成允許'),true);
-    else if(G&&G.vtxt&&G.vval==null)msgDisp(T('聽不懂「{0}」，請再說一次',G.vtxt.slice(0,20)),true);
-    else voiceUpdate()};
-  try{r.start()}catch(e){REC=null}
-  voiceUpdate();
+function readParts(P,alts){
+  let v=parseVoice(P.join(' '));if(v!=null)return v;
+  if(P.length>1)return parseVoice(P[P.length-1]);   // 改口：取最後說的
+  for(const a of alts){v=parseVoice(a);if(v!=null)return v}
+  return null;
 }
-function voiceUpdate(){
-  const m=$('mic');if(!m){drawInput();return}
-  m.classList.toggle('rec',!!REC);m.innerHTML=`<em>🎤</em>${REC?T('放開結束'):T('按住說話')}`;
-  $('disp').classList.remove('err');$('disp').innerHTML=`<b>${G.ent===''?'&nbsp;':esc(G.ent)}</b><span>${T('本輪得分')}</span>`;
-  $('heard').textContent=G.vtxt?T('聽到：「{0}」',G.vtxt):T('說出三鏢總分，例如 one hundred、六十');
+const vUse=()=>!!G&&G.inp==='voice'&&G.mode==='turn'&&G.game!=='cr'&&VOK;
+let VT=0,VS={k:'',raw:''};
+const SEND=1500;
+function vListen(){
+  if(!vUse())return;
+  clearTimeout(VT);VS={k:'',raw:''};
+  if(!V.on&&!V.err)V.manual();
+  V.listen({
+    text(P,alts){
+      if(!vUse()||!$('ov').hidden)return;
+      const raw=P.join(' '),v=readParts(P,alts);clearTimeout(VT);
+      if(v==null){VS={k:'hear',raw};vBar();VT=setTimeout(()=>{VS={k:'bad',raw};vBar();V.mark('soft')},1200);return}
+      G.ent=String(v);VS={k:'conf',raw};dispUpdate();vBar();
+      VT=setTimeout(()=>{VS={k:'',raw:''};V.mark('drop');submitTotal()},SEND);
+    },
+    stale(){V.run()},
+    fail(){vBar()}
+  });
+  vBar();
 }
-function micStop(){if(REC)try{REC.stop()}catch(e){}}
+function vCancel(){clearTimeout(VT);VS={k:'',raw:''};G.ent='';V.mark('drop');dispUpdate();vBar()}
+function vBar(){
+  const b=$('vbar');if(!b||!G)return;
+  let txt,btn=T('重新收音'),cls='';
+  if(V.err){txt=T('語音停用：')+V.err;cls='ng'}
+  else if(VS.k==='conf'){txt=T('聽到「{0}」，馬上送出',VS.raw);btn=T('取消重說');cls='hot'}
+  else if(VS.k==='hear'){txt=T('聽到「{0}」',VS.raw);btn=T('取消重說');cls='hot'}
+  else if(VS.k==='bad'){txt=T('聽不懂「{0}」，請再說一次',VS.raw.slice(0,24));cls='ng'}
+  else if(V.bad||!V.on){txt=T('收不到聲音，請點「重新收音」，或用按鍵');cls='ng'}
+  else if(!V.live)txt=T('連接麥克風…（跳出詢問請按允許）');
+  else{txt=T('請用英文說三鏢總分，例如 one hundred');cls='on'}
+  const key=cls+txt+btn;if(b.dataset.k===key)return;b.dataset.k=key;
+  b.className='vbar '+cls;b.children[0].textContent=txt;b.children[1].textContent=btn;
+}
+setInterval(()=>{if(vUse()&&!$('play').hidden)vBar()},300);
 
 /* ---------- 比賽狀態 ---------- */
 let G=null;
@@ -440,7 +535,7 @@ function commit01(pts,n,kind,att=0,hit=0,inn=null){
   if(L.turns<=3){L.f9p+=pts;L.f9d+=n;st.f9p+=pts;st.f9d+=n}
   st.pts+=pts;st.darts+=n;st.coAtt+=att;st.coHit+=hit;
   if(pts===180)st.t180++;else if(pts>=140)st.t140++;else if(pts>=100)st.t100++;
-  G.D=[];G.ent='';G.lock=null;G.vtxt='';G.vval=null;G.turnNo++;
+  G.D=[];G.ent='';G.lock=null;G.turnNo++;
   if(kind==='bust'){toast(T('爆鏢'),'bust');say('no score')}
   else if(kind==='out'){st.hi=Math.max(st.hi,pts);say('game shot');return legWon(p)}
   else say(words(pts));
@@ -557,8 +652,8 @@ function matchEnd(w){
 }
 
 /* ---------- 畫面 ---------- */
-function showPlay(){$('setup').hidden=true;$('play').hidden=false;document.body.classList.add('playing');persist();drawPlay()}
-function toSetup(){micStop();G=null;$('play').hidden=true;$('setup').hidden=false;document.body.classList.remove('playing');closeOv();drawSetup();scrollTo(0,0)}
+function showPlay(){if(G.inp==='voice'&&G.mode==='turn'&&VOK)V.open();$('setup').hidden=true;$('play').hidden=false;document.body.classList.add('playing');persist();drawPlay()}
+function toSetup(){V.close();clearTimeout(VT);G=null;$('play').hidden=true;$('setup').hidden=false;document.body.classList.remove('playing');closeOv();drawSetup();scrollTo(0,0)}
 function openOv(html,onclick){$('box').innerHTML=html;$('box').onclick=onclick;$('ov').hidden=false;$('box').querySelector('button.pri,button:not([disabled])')?.focus()}
 function closeOv(){$('ov').hidden=true;$('box').onclick=null}
 function toast(t,c=''){const el=document.createElement('div');el.className='toast '+c;el.textContent=t;$('play').appendChild(el);setTimeout(()=>el.remove(),1100)}
@@ -568,7 +663,7 @@ function cards(){
   const cr=G.game==='cr',n=G.P.length;
   const live=cr&&G.D.length?stateCr().L:null;
   const live01=!cr&&G.mode==='dart'&&G.D.length?state01():null;
-  return`<div class="cards${n>2?' many':''}" style="grid-template-columns:repeat(${n===3?3:Math.min(n,2)},1fr)">`+G.P.map((p,i)=>{
+  return`<div class="cards${n>2?' many':''}${cr?' cr-cards':''}" style="grid-template-columns:repeat(${n===3?3:Math.min(n,2)},1fr)">`+G.P.map((p,i)=>{
     const L=G.L[i],act=i===G.cur;
     let v,ft;
     if(cr){v=live?live[i].sc:L.sc;ft=`<span>${T('上一輪')} <b>${L.last??'—'}</b></span><span>MPR <b>${f1(p.st.marks/(p.st.darts/3))}</b></span>`}
@@ -578,7 +673,7 @@ function cards(){
 function crTable(){
   const n=G.P.length,live=G.D.length?stateCr().L:G.L,left=Math.ceil(n/2);
   const order=[...Array(left).keys(),'k',...Array.from({length:n-left},(_,i)=>left+i)];
-  const sym=m=>['','／','✕','Ⓧ'][Math.min(m,3)];
+  const sym=m=>['','<svg viewBox="0 0 24 24"><path d="M5 19L19 5"/></svg>','<svg viewBox="0 0 24 24"><path d="M5 19L19 5M5 5l14 14"/></svg>','<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5"/><path d="M6.8 17.2L17.2 6.8M6.8 6.8l10.4 10.4"/></svg>'][Math.min(m,3)];
   let h=`<div class="ct" style="grid-template-columns:${order.map(x=>x==='k'?'64px':'1fr').join(' ')}">`;
   if(n>2)h+=order.map(x=>x==='k'?'<div></div>':`<div class="h" style="background:var(--p${x})">${esc(G.P[x].name)}</div>`).join('');
   for(const num of CRN){
@@ -594,10 +689,11 @@ function hintBox(){
   if(G.mode==='dart'&&G.lock==='out')return`<div class="hint win"><span>${T('結鏢！')}</span><b>${T('按確定')}</b></div>`;
   let rem=L.rem,d=3,inn=L.in;
   if(G.mode==='dart'){const s=state01();rem=s.rem;d=3-G.D.length;inn=s.inn}
-  if(!G.hint)return'';
+  const EMPTY='<div class="hint"><span></span><b></b></div>';
+  if(!G.hint)return EMPTY;
   if(!inn)return`<div class="hint"><span>Double In</span><b>${T('先射中雙倍區')}</b></div>`;
   const h=hintFor(rem,d,G.out);
-  if(!h)return G.mode==='turn'?`<div class="hint" style="visibility:hidden"><span>.</span><b>.</b></div>`:'';
+  if(!h)return EMPTY;
   return`<div class="hint"><span>${esc(h.lab)}</span><b>${esc(h.txt)}${h.leave!=null?` <small>${T('留 {0}',h.leave)}</small>`:''}</b></div>`;
 }
 function slots(){
@@ -617,6 +713,7 @@ function drawPlay(){
   $('play').innerHTML=bar+cards()+mid+'<div id="inp"></div>';
   $('bEnd').onclick=askEnd;$('bUndo').onclick=undo;
   drawInput();
+  if(vUse()&&$('ov').hidden)vListen();
 }
 function askEnd(){
   openOv(`<h2>${T('結束這場比賽？')}</h2><p>${T('這場的分數不會存進最近比賽。')}</p><div class="btns"><button type="button" class="pri" data-a="stay">${T('繼續比賽')}</button><button type="button" data-a="quit">${T('結束並回設定')}</button></div>`,e=>{
@@ -649,6 +746,7 @@ function dartFrom(el){
   if(el.dataset.b){const b=el.dataset.b;if(b==='sb')return{k:'sb',n:25,v:25,l:'S-BULL'};if(b==='db')return{k:'db',n:25,v:50,l:'D-BULL'};if(b==='miss')return{k:'m',n:0,v:0,l:'Miss'};return null}
   const n=+el.dataset.n,m=el.dataset.m;return{k:m,n,v:n*{s:1,d:2,t:3}[m],l:m.toUpperCase()+n};
 }
+function dispUpdate(){const d=$('disp');if(!d)return;d.classList.remove('err');d.innerHTML=`<b>${G.ent===''?'&nbsp;':esc(G.ent)}</b><span>${T('本輪得分')}</span>`}
 function drawInput(){
   const el=$('inp');if(!el||!G)return;
   const cr=G.game==='cr';
@@ -662,28 +760,21 @@ function drawInput(){
   /* 每輪總分 */
   const disp=`<div class="disp${G.msgErr?' err':''}" id="disp"><b>${G.ent===''?'&nbsp;':esc(G.ent)}</b><span>${G.msg?esc(G.msg):T('本輪得分')}</span></div>`;
   G.msg='';G.msgErr=false;
-  if(G.inp==='voice'&&!G.kbFix){
-    el.innerHTML=disp+`<div class="micwrap"><button type="button" class="big${REC?' rec':''}" id="mic"><em>🎤</em>${REC?T('放開結束'):T('按住說話')}</button><div class="heard" id="heard">${G.vtxt?T('聽到：「{0}」',esc(G.vtxt)):T('說出三鏢總分，例如 one hundred、六十')}</div></div>
-      <div class="acts"><button type="button" id="kbFix">${T('改用鍵盤修正')}</button><button type="button" class="ok" id="bOk">${T('確定')}</button></div>`;
-    const m=$('mic');
-    m.onpointerdown=e=>{e.preventDefault();try{m.setPointerCapture(e.pointerId)}catch(x){}G.ent='';micStart()};
-    m.onpointerup=m.onpointercancel=()=>micStop();
-    m.oncontextmenu=e=>e.preventDefault();
-    $('kbFix').onclick=()=>{G.kbFix=true;drawInput()};
-    $('bOk').onclick=submitTotal;el.onclick=null;
-    return;
-  }
-  el.innerHTML=disp+`<div class="quick">${[26,41,45,60,81,100].map(v=>`<button type="button" data-q="${v}">${v}</button>`).join('')}</div>
+  const vb=vUse()?`<div class="vbar" id="vbar"><span></span><button type="button" id="vbtn"></button></div>`:'';
+  el.innerHTML=disp+vb+`<div class="quick">${[26,41,45,60,81,100].map(v=>`<button type="button" data-q="${v}">${v}</button>`).join('')}</div>
     <div class="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button type="button" data-k="${n}">${n}</button>`).join('')}<button type="button" class="w" data-k="back" aria-label="${T('刪除')}">⌫</button><button type="button" data-k="0">0</button><button type="button" class="ok" data-k="ok">${T('確定')}</button></div>`
-    +(G.inp==='voice'?`<div class="acts"><button type="button" class="mic" id="toMic">🎤 ${T('改回語音輸入')}</button></div>`:'');
+
   el.onclick=e=>{
+    if(e.target.closest('#vbar'))return;
+    if(VS.k){clearTimeout(VT);VS={k:'',raw:''};V.mark('drop')}
     const q=e.target.closest('[data-q]');if(q){G.ent=q.dataset.q;drawInput();return}
     const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;
     if(k==='ok')return submitTotal();
     if(k==='back')G.ent=G.ent.slice(0,-1);else if(G.ent.length<3)G.ent=(G.ent==='0'?'':G.ent)+k;
     drawInput();
   };
-  if($('toMic'))$('toMic').onclick=e=>{e.stopPropagation();G.kbFix=false;drawInput()};
+  if($('vbtn'))$('vbtn').onclick=e=>{e.stopPropagation();if(VS.k==='conf'||VS.k==='hear'){vCancel();return}V.manual();vBar()};
+  vBar();
 }
 /* 實體鍵盤（電腦）：數字、Enter、Backspace */
 addEventListener('keydown',e=>{
