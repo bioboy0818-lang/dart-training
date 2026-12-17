@@ -42,8 +42,8 @@ I18N.add({
 '計分方式：每鏢分數加總等於題目分數，且最後一鏢符合結鏢規則才算答對；用較多鏢數仍算對，只會提示「可精簡」。不計時：不顯示時間。計時制：記錄每題與總作答時間。倒數計時：每題時間用完自動算錯。設定會記在這台裝置上；快捷鍵 Enter 開始／送出／下一題，Backspace 退一鏢。':
  ['Scoring: an answer is correct when the darts add up to the score and the last dart meets the out rule. Using more darts than needed still counts, with a "Can be shorter" note. Untimed: no clock. Timed: records time per question and in total. Countdown: running out of time counts as wrong. Settings are saved on this device. Shortcuts: Enter to start / submit / next, Backspace to undo.',
   '判定：ダーツの合計が出題の点数と一致し、最後の1本がアウトルールに合っていれば正解です。必要より多い本数でも正解ですが「短縮できます」と表示します。計測なし：時間を表示しません。タイム計測：1問ごとと合計の時間を記録します。カウントダウン：時間切れは不正解になります。設定はこの端末に保存されます。ショートカット：Enter でスタート／決定／次の問題、Backspace で1本戻す。'],
-'飛鏢特訓室 測試版 V3.0':['Darts Training Room Beta V3.0','ダーツ特訓室 テスト版 V3.0'],
-'飛鏢特訓室 V3.0':['Darts Training Room V3.0','ダーツ特訓室 V3.0'],
+'飛鏢特訓室 測試版 V3.01':['Darts Training Room Beta V3.01','ダーツ特訓室 テスト版 V3.01'],
+'飛鏢特訓室 V3.01':['Darts Training Room V3.01','ダーツ特訓室 V3.01'],
 '錯題本':['Missed questions','間違えた問題'],
 '重設成績':['Reset stats','成績をリセット'],
 '要查詢的分數':['Score to look up','調べる点数'],
