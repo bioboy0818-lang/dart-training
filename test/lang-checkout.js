@@ -42,8 +42,8 @@ I18N.add({
 '計分方式：每鏢分數加總等於題目分數，且最後一鏢符合結鏢規則才算答對；用較多鏢數仍算對，只會提示「可精簡」。不計時：不顯示時間。計時制：記錄每題與總作答時間。倒數計時：每題時間用完自動算錯。設定會記在這台裝置上；快捷鍵 Enter 開始／送出／下一題，Backspace 退一鏢。':
  ['Scoring: an answer is correct when the darts add up to the score and the last dart meets the out rule. Using more darts than needed still counts, with a "Can be shorter" note. Untimed: no clock. Timed: records time per question and in total. Countdown: running out of time counts as wrong. Settings are saved on this device. Shortcuts: Enter to start / submit / next, Backspace to undo.',
   '判定：ダーツの合計が出題の点数と一致し、最後の1本がアウトルールに合っていれば正解です。必要より多い本数でも正解ですが「短縮できます」と表示します。計測なし：時間を表示しません。タイム計測：1問ごとと合計の時間を記録します。カウントダウン：時間切れは不正解になります。設定はこの端末に保存されます。ショートカット：Enter でスタート／決定／次の問題、Backspace で1本戻す。'],
-'飛鏢特訓室 測試版 V2.0':['Darts Training Room Beta V2.0','ダーツ特訓室 テスト版 V2.0'],
-'飛鏢特訓室 V2.0':['Darts Training Room V2.0','ダーツ特訓室 V2.0'],
+'飛鏢特訓室 測試版 V3.0':['Darts Training Room Beta V3.0','ダーツ特訓室 テスト版 V3.0'],
+'飛鏢特訓室 V3.0':['Darts Training Room V3.0','ダーツ特訓室 V3.0'],
 '錯題本':['Missed questions','間違えた問題'],
 '重設成績':['Reset stats','成績をリセット'],
 '要查詢的分數':['Score to look up','調べる点数'],
@@ -140,5 +140,15 @@ I18N.add({
 '推薦前 10 名':['Top 10 routes','おすすめ上位 10'],
 '查看更多（其餘 {0} 種）':['Show more ({0} more)','もっと見る（残り {0} 通り）'],
 '{0} 鏢結鏢・{1} 種':['{0}-dart checkouts · {1}','{0}本で上がり・{1}通り'],
-'收合':['Collapse','閉じる']
+'收合':['Collapse','閉じる'],
+'位移最小（瞄準點移動距離短的組合優先）':['Least movement (prefer routes whose aim points are close together)','移動最小（狙う位置の移動が少ないルートを優先）'],
+'位移最小':['Least movement','移動最小'],
+'瞄準點移動距離短的組合優先（2 鏢看兩點距離，3 鏢看三點範圍）':['Prefer routes whose aim points are close together (2 darts: distance; 3 darts: spread of the three points)','狙う位置の移動が少ないルートを優先（2本は2点の距離、3本は3点の範囲）'],
+'重新開始':['Restart','やり直す'],
+'第 {0} 輪・第 {1} 鏢・剩餘':['Round {0} · Dart {1} · Left','{0}ラウンド・{1}本目・残り'],
+'結鏢！共 {0} 鏢':['Checked out! {0} darts','上がり！計{0}本'],
+'飛鏢靶，點擊得分區扣分':['Dartboard: tap an area to subtract its score','ダーツボード：エリアをタップすると点数を引きます'],
+'超過 180 分，3 鏢內無法結鏢；請先在靶面上點選得分區。':['Over 180: no 3-dart checkout. Tap the board to throw first.','180点超：3本では上がれません。先にボードをタップしてください。'],
+'結鏢組合・推薦前 10 名':['Checkout combos · top 10','アレンジ候補・おすすめ上位10'],
+'依「設定」的結鏢規則（{0}）判斷爆鏢：剩下的分數小於 0、剛好歸零但最後一鏢不符合規則，或剩下的分數再也結不掉（例如 Double Out 剩 1），該區就不顯示數字。金色區域代表這一鏢就能結鏢。點下方的結鏢組合，靶面會畫出路線。':['Busts follow the checkout rule in Settings ({0}): an area shows no number if the score would go below 0, reach 0 without a valid finishing dart, or be left unfinishable (e.g. 1 in Double Out). Gold areas finish with this dart. Tap a combo below to draw its route on the board.','バーストは「設定」の上がり方（{0}）で判定：0未満になる、0になっても最後の1本が条件を満たさない、もう上がれない点数が残る（例：Double Outで残り1）エリアには数字を出しません。金色のエリアはこの1本で上がれます。下のアレンジ候補をタップするとボードにルートを表示します。'],
 });
