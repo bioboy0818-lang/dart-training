@@ -794,10 +794,10 @@ function tick(){
   const b=$('pBar'),s=$('pSec');
   if(G.c.inf){b.parentNode.style.visibility='hidden';s.textContent=G.m!=='single'&&/input|calc/.test(G.ph)?TR('無時限'):'';return}
   b.parentNode.style.visibility='';
-  if(G.ph==='calc'){const l=Math.max(0,G.dl-T)/1000;s.textContent=l.toFixed(1);b.style.width=l/G.c.lim*100+'%';b.className=l<Math.min(3,G.c.lim/2)?'hot':'';if(l<=0)calcGrade(null);return}
+  if(G.ph==='calc'){const l=Math.max(0,G.dl-T)/1000;s.textContent=l.toFixed(1);b.style.width=l/G.c.lim*100+'%';b.className=l<Math.min(3,G.c.lim/2)?'hot':'';if(l<=0)calcGrade(G.ent!==''&&G.ent!=null?+G.ent:null);return}
   if(G.ph!=='input'){if(G.ph==='darts'){b.style.width='100%';b.className='';s.textContent=G.c.lim.toFixed(1)}return}
   const l=Math.max(0,G.dl-(G.hold??T))/1000;s.textContent=l.toFixed(1);b.style.width=l/G.c.lim*100+'%';b.className=l<Math.min(3,G.c.lim/2)?'hot':'';
-  if(l<=0&&G.hold==null&&T-G.dl>=(vUse()&&V.live?GRACE:0))grade(null);
+  if(l<=0&&G.hold==null&&T-G.dl>=(vUse()&&V.live?GRACE:0)){const c=G.conf;if(c)grade(c.v,c.raw);else grade(G.ent!==''&&G.ent!=null?+G.ent:null)} /* 時間到：欄位內已輸入的分數自動送出 */
 }
 function padUI(){
   $('pad').innerHTML=[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')+`<button class="w" data-k="del">${TR('刪除')}</button><button data-k="0">0</button><button class="go" data-k="go">${TR('送出')}</button>`;

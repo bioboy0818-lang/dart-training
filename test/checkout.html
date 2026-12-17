@@ -216,7 +216,7 @@ html:lang(en) .tabs button{font-size:13px}
   </div>
   <div class="row"><button class="pri" data-goto="train" style="flex:0 1 280px;margin:0 auto">完成設定，去練習</button></div>
   <p class="note">計分方式：每鏢分數加總等於題目分數，且最後一鏢符合結鏢規則才算答對；用較多鏢數仍算對，只會提示「可精簡」。不計時：不顯示時間。計時制：記錄每題與總作答時間。倒數計時：每題時間用完自動算錯。設定會記在這台裝置上；快捷鍵 Enter 開始／送出／下一題，Backspace 退一鏢。</p>
-  <p class="note" style="text-align:center">飛鏢特訓室 測試版 V3.01</p>
+  <p class="note" style="text-align:center">飛鏢特訓室 測試版 V3.02</p>
 </section>
 
 <section id="v-stat" class="stack" hidden>
@@ -427,7 +427,7 @@ function timer(){
   $('bar').style.width=(left/S.sec*100)+'%';$('bar').style.background=left<3?'#e85a5a':'';
   const c=Math.ceil(left);
   if(c>=1&&c<=5&&c!==Q.cd){Q.cd=c;SFX.tick(c)}
-  if(left<=0)grade('timeout');
+  if(left<=0)grade(Q.in.length?undefined:'timeout'); /* 時間到：已輸入的鏢自動送出 */
 }
 function end(){
   state='end';clearInterval(tick);view('bEnd');
