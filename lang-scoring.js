@@ -1,6 +1,6 @@
 /* 硬靶報分訓練：英文、日文字典。鍵是中文原文，值是 [English, 日本語]。 */
 I18N.add({
-'硬靶報分訓練｜飛鏢特訓室（測試版）':['Steel-tip Scoring | Darts Training Room (Beta)','ハードダーツ点数読み｜ダーツ特訓室（テスト版）'],
+'硬靶報分訓練｜飛鏢特訓室':['Steel-tip Scoring | Darts Training Room','ハードダーツ点数読み｜ダーツ特訓室'],
 '硬靶報分訓練｜飛鏢特訓室':['Steel-tip Scoring | Darts Training Room','ハードダーツ点数読み｜ダーツ特訓室'],
 '‹ 主選單':['‹ Menu','‹ メニュー'],
 '硬靶報分訓練':['Steel-tip Scoring','ハードダーツ点数読み'],
