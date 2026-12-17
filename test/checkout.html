@@ -124,6 +124,32 @@ h2{font-size:15px;margin:0 0 10px}
 .gtHome{flex:0 0 auto;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 15px var(--txt);text-decoration:none}
 html:lang(en) .tabs button{font-size:13px}
 @media(max-width:600px){header{flex-wrap:nowrap;gap:4px}.tabs{flex-basis:0}.gtHome{padding:0 8px;font-size:14px}.tabs button{padding:4px 2px;font-size:14px}}
+.lk{display:grid;gap:10px;align-items:start}
+.lkTop{position:sticky;top:0;z-index:2;background:var(--bg);padding-bottom:6px;display:grid;gap:8px}
+.lkIn{padding:10px 12px}
+.lkRow{display:flex;align-items:flex-end;gap:10px}
+.lkRow .big{font:800 40px/1 "Barlow Condensed",sans-serif}
+.lkRow2{display:flex;align-items:center;gap:6px;margin-top:6px}
+.lkRow2 button{flex:0 0 auto;min-height:36px;font-size:14px}
+.rbHist{flex:1;display:flex;flex-wrap:wrap;gap:2px 8px;font:700 17px "Barlow Condensed",sans-serif;color:var(--mut)}
+.rb{width:min(100%,50svh,560px);aspect-ratio:1;margin:0 auto}
+.rb svg{width:100%;height:100%;display:block;-webkit-tap-highlight-color:transparent}
+.rb path,.rb circle.hz{cursor:pointer;stroke:#b9b4a6;stroke-width:.9}
+.rb .bust{opacity:.3;cursor:default}
+.rb .win{fill:var(--gold)}
+.rb text{font:800 17px "Barlow Condensed",sans-serif;pointer-events:none;text-anchor:middle;dominant-baseline:central}
+.rb text.nm{font-size:19px;fill:#f5f0e2}
+.rb text.sm{font-size:13px}
+.rb .rt1{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.rb .rt2{fill:none;stroke:var(--gold);stroke-width:4;stroke-dasharray:9 6;stroke-linecap:round;pointer-events:none}
+.rb .onr{stroke:var(--gold);stroke-width:2.5;opacity:1}
+.rb .dot{pointer-events:none;stroke:#111;stroke-width:2}
+.lkInfo{display:grid;gap:10px}
+.chk{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-weight:700;cursor:pointer}.chk input{width:22px;height:22px;min-height:0;margin:0;accent-color:var(--red)}.chk small{flex-basis:100%;font-weight:400;color:var(--mut);font-size:13px}
+.routes li.pick{cursor:pointer;border-radius:8px}.routes li.pick:hover{background:light-dark(#f2ead6,#222b23)}
+.routes li.sel{background:light-dark(#f7e6b0,#3a3520);outline:2px solid var(--gold)}
+.allr div.pick{cursor:pointer}.allr div.sel{background:light-dark(#f7e6b0,#3a3520)}
+@media(min-width:900px){.lk{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.lkTop{top:8px}.rb{width:min(100%,calc(100svh - 230px),560px)}}
 </style>
 </head>
 <body>
@@ -175,6 +201,7 @@ html:lang(en) .tabs button{font-size:13px}
     <div><span class="h">紅黑心（Bull）分數</span><div class="seg" id="bull"></div></div>
     <div id="bfWrap"><span class="h">Bull 可作為結鏢</span><div class="seg" id="bf"></div></div>
     <div><span class="h">推薦路線偏好</span><div class="seg" id="pref"></div></div>
+    <div><span class="h">位移最小（瞄準點移動距離短的組合優先）</span><div class="seg" id="move"></div></div>
     <div><span class="h">結鏢輸入方式</span><div class="seg" id="inp"></div></div>
     <div><span class="h">音效（答對／答錯／倒數）</span><div class="seg" id="snd"></div></div>
   </div>
@@ -189,7 +216,7 @@ html:lang(en) .tabs button{font-size:13px}
   </div>
   <div class="row"><button class="pri" data-goto="train" style="flex:0 1 280px;margin:0 auto">完成設定，去練習</button></div>
   <p class="note">計分方式：每鏢分數加總等於題目分數，且最後一鏢符合結鏢規則才算答對；用較多鏢數仍算對，只會提示「可精簡」。不計時：不顯示時間。計時制：記錄每題與總作答時間。倒數計時：每題時間用完自動算錯。設定會記在這台裝置上；快捷鍵 Enter 開始／送出／下一題，Backspace 退一鏢。</p>
-  <p class="note" style="text-align:center">飛鏢特訓室 測試版 V2.0</p>
+  <p class="note" style="text-align:center">飛鏢特訓室 測試版 V3.0</p>
 </section>
 
 <section id="v-stat" class="stack" hidden>
@@ -197,12 +224,21 @@ html:lang(en) .tabs button{font-size:13px}
   <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">錯題本</h2><button id="reset" style="flex:0 0 auto">重設成績</button></div><ul class="routes" id="miss"></ul></div>
 </section>
 
-<section id="v-look" class="stack" hidden>
-  <div class="card set">
-    <div><label class="h" for="lq">要查詢的分數</label><input id="lq" type="number" inputmode="numeric" min="1" max="180" value="121"></div>
-    <div><span class="h">手上鏢數</span><div class="seg" id="ldk"></div></div>
+<section id="v-look" class="lk" hidden>
+  <div class="lkTop">
+    <div class="card lkIn">
+      <div class="lkRow"><div style="flex:1 1 auto"><label class="h" for="lq">要查詢的分數</label><input id="lq" type="number" inputmode="numeric" min="2" max="999"></div>
+        <div style="flex:0 0 auto;text-align:right"><span class="h" id="rbInfo"></span><b class="big num" id="rbLeft">—</b></div></div>
+      <div class="lkRow2"><div class="rbHist" id="rbHist"></div><button id="rbUndo">退一鏢</button><button id="rbReset">重新開始</button></div>
+    </div>
+    <div class="rb" id="rb"></div>
   </div>
-  <div class="card" id="lres"></div>
+  <div class="lkInfo">
+    <div class="card set"><div><span class="h">手上鏢數</span><div class="seg" id="ldk"></div></div>
+      <label class="chk"><input type="checkbox" id="lmove"> 位移最小<small>瞄準點移動距離短的組合優先（2 鏢看兩點距離，3 鏢看三點範圍）</small></label></div>
+    <div class="card" id="lres"></div>
+    <p class="note" id="rbNote"></p>
+  </div>
 </section>
 
 <section id="v-chart" hidden>
@@ -216,7 +252,7 @@ html:lang(en) .tabs button{font-size:13px}
 <script>
 {
 const $=id=>document.getElementById(id);
-const DEF={rule:'double',bull:'split',bf:true,pref:'std',min:2,max:170,dk:'3',only:true,qn:'10',qc:30,mode:'none',sec:10,inp:'board',snd:'on'};
+const DEF={rule:'double',bull:'split',bf:true,pref:'std',move:false,min:2,max:170,dk:'3',only:true,qn:'10',qc:30,mode:'none',sec:10,inp:'board',snd:'on'};
 let S=Object.assign({},DEF);
 try{Object.assign(S,JSON.parse(localStorage.getItem('gt-test.checkout.set')||'{}'))}catch(e){}
 let ST={n:0,ok:0,st:0,best:0,tm:0,miss:[]};
@@ -241,30 +277,46 @@ function fin(d){
     case'triple':return d.k==='t'||(b&&S.bf);
   }
 }
-const TP={20:0,19:.3,18:.5,17:.7,16:.8,15:1},DP={20:0,16:0,8:.4,10:.4,12:.7,18:.9,4:1,14:1.2,6:1.2,2:1.4};
+/* 推薦排序權重：2026-12-17 對照常見結鏢表微調（Bull 結鏢、Bull 鋪路與 D4/D6/D2 收尾的成本調高） */
+const TP={20:0,19:.3,18:.5,17:.7,16:.8,15:1},DP={20:0,16:0,8:.4,10:.6,12:.7,18:.9,4:1.6,14:1.2,6:1.6,2:2};
+/* 位移最小：用標準靶尺寸（mm）算瞄準點；單倍可瞄內圈或外圈，取最近的 */
+const ANG=n=>[20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5].indexOf(n)*Math.PI/10;
+const MM={t:[103],d:[166],s:[134.5,57.5]};
+function aims(d,rad){
+  if(d.k==='db'||d.k==='bull')return[[0,0]];
+  if(d.k==='sb')return[[0,rad.sb]];
+  const a=ANG(d.n);return rad[d.k].map(r=>[r*Math.sin(a),-r*Math.cos(a)]);
+}
+/* 回傳 [總位移, 每鏢的瞄準點]：2 鏢 = 兩點距離，3 鏢 = 三點連成的三角形周長 */
+function spread(r,rad){
+  let best=[1e9,null];const C=r.map(d=>aims(d,rad||{...MM,sb:11}));
+  const rec=(i,acc)=>{if(i===C.length){let s=0;for(let a=0;a<acc.length;a++)for(let b=a+1;b<acc.length;b++)s+=Math.hypot(acc[a][0]-acc[b][0],acc[a][1]-acc[b][1]);if(s<best[0])best=[s,acc];return}
+    C[i].forEach(p=>rec(i+1,[...acc,p]))};
+  rec(0,[]);return best;
+}
 function setupC(d){
   if(d.k==='s')return 1+(d.n<10?.3:0);
   if(d.k==='t')return 3+(TP[d.n]??1.5);
   if(d.k==='d')return 6;
   if(S.pref==='bull')return .5;
-  return d.k==='db'?5:2.5;
+  return d.k==='db'?6:4;
 }
 function finC(d){
-  if(d.k==='bull'||d.k==='db'||d.k==='sb')return S.pref==='bull'?-1:(d.k==='sb'?1:2.5);
+  if(d.k==='bull'||d.k==='db'||d.k==='sb')return S.pref==='bull'?-1:(d.k==='sb'?1:4.5);
   if(S.rule==='open')return d.k==='s'?0:d.k==='d'?1:1.5;
   if(d.k==='d')return DP[d.n]??2;
   return (S.rule==='triple'?0:1.5)+(TP[d.n]??1.5);
 }
 let cache=new Map();
 function routes(t,maxD){
-  const key=t+'|'+maxD;if(cache.has(key))return cache.get(key);
+  const key=t+'|'+maxD+'|'+S.move;if(cache.has(key))return cache.get(key);
   const A=darts(),by={};A.filter(fin).forEach(f=>(by[f.v]??=[]).push(f));
   const out=[];
   (by[t]||[]).forEach(f=>out.push([f]));
   if(maxD>=2)A.forEach(a=>{const r=t-a.v;if(r>0)(by[r]||[]).forEach(f=>out.push([a,f]))});
   if(maxD>=3)for(let i=0;i<A.length;i++)for(let j=i;j<A.length;j++){const r=t-A[i].v-A[j].v;if(r>0)(by[r]||[]).forEach(f=>out.push([A[i],A[j],f]))}
   const res=out.map(r=>{const s=r.slice(0,-1).sort((x,y)=>y.v-x.v||'tdsbd'.indexOf(x.k)-'tdsbd'.indexOf(y.k));const rr=[...s,r[r.length-1]];
-    return{r:rr,c:rr.length*100+s.reduce((a,d)=>a+setupC(d),0)+finC(rr[rr.length-1]),key:sig(rr)}}).sort((a,b)=>a.c-b.c);
+    return{r:rr,c:rr.length*100+s.reduce((a,d)=>a+setupC(d),0)+finC(rr[rr.length-1])+(S.move?3*spread(rr)[0]/170:0),key:sig(rr)}}).sort((a,b)=>a.c-b.c);
   cache.set(key,res);return res;
 }
 const sig=r=>r.slice(0,-1).map(d=>d.l).sort().join(',')+'>'+r[r.length-1].l;
@@ -286,6 +338,7 @@ seg('rule',[['open','Open Out'],['master','Master Out'],['double','Double Out'],
 seg('bull',[['split','25 / 50'],['fat','50 / 50']],'bull',2);
 seg('bf',[['true','可以'],['false','不行']],'bf',2);
 seg('pref',[['std','標準（T20 / D16）'],['bull','Bull 優先']],'pref',2);
+seg('move',[['false','關'],['true','開']],'move',2);
 seg('dk',[['1','1 鏢'],['2','2 鏢'],['3','3 鏢'],['r','隨機']],'dk',1);
 seg('inp',[['board','鏢靶'],['kb','鍵盤']],'inp','ui');
 seg('snd',[['on','開'],['off','關']],'snd','ui');
@@ -312,7 +365,7 @@ function ruleNote(){
 }
 function changed(l){
   if(l==='ui'){drawNums();save();return}
-  if(l>=2){cache=new Map();drawNums();look();chart()}
+  if(l>=2){cache=new Map();SEL=null;$('lmove').checked=S.move;drawNums();look();chart();drawRB()}
   save();ruleNote();vis();
   if(l>=1)toIdle();
 }
@@ -485,26 +538,93 @@ document.addEventListener('keydown',e=>{
   else if(e.key==='Backspace'){e.preventDefault();$('undo').click()}
 });
 
-/* ---------- lookup ---------- */
-let ldk='3';
+/* ---------- lookup：靶面剩餘分數 + 結鏢組合 + 路線 ---------- */
+let RB={s:121,h:[]},ldk='3',SEL=null;
+try{Object.assign(RB,JSON.parse(localStorage.getItem('gt-test.checkout.rb')||'{}'))}catch(e){}
+const saveRB=()=>{try{localStorage.setItem('gt-test.checkout.rb',JSON.stringify(RB))}catch(e){}};
+$('lq').value=RB.s;
 $('ldk').innerHTML=['1','2','3'].map(v=>`<button data-v="${v}">${T('{0} 鏢',v)}</button>`).join('');
 const paintL=()=>$('ldk').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===ldk));paintL();
+$('lmove').checked=S.move;
+$('lmove').onchange=()=>{S.move=$('lmove').checked;$('move').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===String(S.move)));changed(2)};
 $('ldk').onclick=e=>{const b=e.target.closest('button');if(b){ldk=b.dataset.v;paintL();look()}};
-$('lq').oninput=look;
+const minFin=()=>Math.min(...darts().filter(fin).map(d=>d.v));
+const rbLeft=()=>RB.s-RB.h.reduce((a,d)=>a+d.v,0);
+/* 射中 d 後剩下的分數：null = 爆鏢，0 = 結鏢 */
+function after(left,d){const r=left-d.v;if(r<0)return null;if(r===0)return fin(d)?0:null;return r<minFin()?null:r}
+function drawRB(){
+  const left=rbLeft(),done=left===0,n=RB.h.length;
+  $('rbLeft').textContent=left;
+  $('rbInfo').textContent=done?T('結鏢！共 {0} 鏢',n):T('第 {0} 輪・第 {1} 鏢・剩餘',Math.floor(n/3)+1,n%3+1);
+  $('rbHist').innerHTML=RB.h.map((d,i)=>`${i&&i%3===0?'<b>｜</b>':''}<span>${d.l}</span>`).join(' ');
+  let g=`<circle cx="200" cy="200" r="${R.edge}" fill="#111"/>`,tx='';
+  const label=(r,x,y,darkBg,sm)=>{if(r===null||SEL)return;tx+=`<text class="${sm?'sm':''}" x="${x}" y="${y}" fill="${darkBg&&r!==0?'#f5f0e2':'#17130d'}">${r}</text>`};
+  const st=r=>r===null?' bust':r===0?' win':'';
+  ORDER.forEach((n,i)=>{
+    const a1=i*18-9,a2=i*18+9,dark=i%2===0,single=dark?BLACK:CREAM,ring=dark?RED:GREEN;
+    [[R.dblIn,R.dbl,'d',ring,true,true],[R.trp,R.dblIn,'s',single,dark,false],[R.trpIn,R.trp,'t',ring,true,true],[R.ob,R.trpIn,'s',single,dark,false,true]].forEach(([r1,r2,m,f,dk,sm,inner])=>{
+      const r=done?null:after(left,{k:m,n,v:n*({s:1,d:2,t:3}[m])});
+      g+=`<path class="${st(r)}" d="${sector(r1,r2,a1,a2)}" fill="${f}" data-k="${m}" data-n="${n}" role="button"/>`;
+      if(!inner){const[x,y]=pt((r1+r2)/2,i*18);label(r,x,y,dk,sm)}
+    });
+    const[x,y]=pt((R.edge+R.dbl)/2,i*18);tx+=`<text class="nm" x="${x}" y="${y}">${n}</text>`;
+  });
+  const bulls=S.bull==='split'?[[R.ob,'sb',25,GREEN],[R.ib,'db',50,RED]]:[[R.ob,'bull',50,GREEN],[R.ib,'bull',50,RED]];
+  bulls.forEach(([rad,k,v,f],j)=>{const r=done?null:after(left,{k,v});
+    g+=`<circle class="hz${st(r)}" cx="200" cy="200" r="${rad}" fill="${f}" data-k="${k}" data-n="25" role="button"/>`;
+    if(S.bull==='split')label(r,200,j?200:200-(R.ob+R.ib)/2,true,true);else if(j)label(r,200,200,true,true)});
+  /* 路線：這一輪已射的鏢（白線）＋點選的結鏢組合（金色虛線） */
+  const turn=RB.h.slice(n-(n%3||(done?(n%3||3):0)));
+  const all=[...turn,...(SEL||[])],DR={t:[(R.trpIn+R.trp)/2],d:[(R.dblIn+R.dbl)/2],s:[(R.trp+R.dblIn)/2,(R.ob+R.trpIn)/2],sb:(R.ob+R.ib)/2};
+  const PP=all.length?spread(all,DR)[1].map(([x,y])=>[+(200+x).toFixed(2),+(200+y).toFixed(2)]):[];
+  const P1=PP.slice(0,turn.length),P2=PP.slice(turn.length);
+  let rt='';
+  if(P1.length>1)rt+=`<polyline class="rt1" points="${P1.join(' ')}"/>`;
+  if(P2.length)rt+=`<polyline class="rt2" points="${(P1.length?[P1[P1.length-1],...P2]:P2).join(' ')}"/>`;
+  /* 圓點標順序；選了組合時，旁邊用小標籤顯示這一鏢之後的剩餘分數（放在切線方向，避開路線） */
+  const seen={};
+  const dot=(d,[x,y],k,c,rem)=>{
+    const a=(d.k==='s'||d.k==='d'||d.k==='t')?ORDER.indexOf(d.n)*18*Math.PI/180:0;
+    const tx=Math.cos(a),ty=Math.sin(a),key=x+','+y,dup=seen[key]=(seen[key]||0)+1;
+    x+=tx*14*(dup-1);y+=ty*14*(dup-1);
+    let o=`<circle class="dot" cx="${x}" cy="${y}" r="11" fill="${c}"/><text class="sm" x="${x}" y="${y}" fill="#111">${k}</text>`;
+    if(SEL){const lx=x+tx*30,ly=y+ty*30,w=String(rem).length*8+12;
+      o+=`<rect x="${lx-w/2}" y="${ly-10}" width="${w}" height="20" rx="6" fill="#111" stroke="${c}" stroke-width="1.5" style="pointer-events:none"/><text class="sm" x="${lx}" y="${ly}" fill="#fff">${rem}</text>`}
+    return o};
+  let rem=RB.s-RB.h.slice(0,n-turn.length).reduce((a,d)=>a+d.v,0);
+  turn.forEach((d,i)=>{rem-=d.v;rt+=dot(d,P1[i],i+1,'#fff',rem)});
+  (SEL||[]).forEach((d,i)=>{rem-=d.v;rt+=dot(d,P2[i],P1.length+i+1,'#e0b341',rem)});
+  if(SEL)g=g.replace(/<(path|circle) class="([^"]*)"([^>]*?) data-k="(\w+)" data-n="(\d+)"/g,(m,tg,c,mid,k,nn)=>
+    [...turn,...SEL].some(d=>d.k===k&&(d.n==nn||!['s','d','t'].includes(k)))?`<${tg} class="${c} onr"${mid} data-k="${k}" data-n="${nn}"`:m);
+  $('rb').innerHTML=`<svg viewBox="0 0 400 400" aria-label="${T('飛鏢靶，點擊得分區扣分')}">${g}${tx}${rt}</svg>`;
+  $('rbNote').textContent=T('依「設定」的結鏢規則（{0}）判斷爆鏢：剩下的分數小於 0、剛好歸零但最後一鏢不符合規則，或剩下的分數再也結不掉（例如 Double Out 剩 1），該區就不顯示數字。金色區域代表這一鏢就能結鏢。點下方的結鏢組合，靶面會畫出路線。',RULES[S.rule]);
+}
+function moved(){const n=RB.h.length;SEL=null;if(rbLeft()>0){ldk=String(3-n%3);paintL()}saveRB();drawRB();look()}
+$('rb').onclick=e=>{const el=e.target.closest('[data-k]');if(!el||el.classList.contains('bust')||rbLeft()===0)return;
+  const k=el.dataset.k,n=+el.dataset.n,d=k==='s'||k==='d'||k==='t'?{k,n,v:n*({s:1,d:2,t:3}[k]),l:k.toUpperCase()+n}:darts().find(x=>x.k===k);
+  RB.h.push(d);moved()};
+$('rbUndo').onclick=()=>{RB.h.pop();moved()};
+$('rbReset').onclick=()=>{RB.h=[];moved()};
+$('lq').oninput=()=>{const v=Math.round(+$('lq').value);if(v>=2&&v<=999){RB.s=v;RB.h=[];moved()}};
+let LR=[];
+function pick(i){SEL=SEL===LR[i]?.r?null:LR[i].r;
+  document.querySelectorAll('#lres [data-i]').forEach(x=>x.classList.toggle('sel',SEL!==null&&+x.dataset.i===i));drawRB()}
+$('lres').addEventListener('click',e=>{const el=e.target.closest('[data-i]');if(el)pick(+el.dataset.i)});
 function look(){
-  const t=+$('lq').value,d=+ldk;
-  if(!(t>=1&&t<=180)){$('lres').innerHTML=T('請輸入 1–180 的分數。');return}
-  const R=routes(t,d);
+  const t=rbLeft(),d=+ldk;LR=[];
+  if(t===0){$('lres').innerHTML=`<b class="num" style="font-size:36px">0</b>　`+T('結鏢！共 {0} 鏢',RB.h.length);return}
+  if(t>180){$('lres').innerHTML=`<b class="num" style="font-size:36px">${t}</b>　`+T('超過 180 分，3 鏢內無法結鏢；請先在靶面上點選得分區。');return}
+  const R=routes(t,d);LR=R;
   if(!R.length){$('lres').innerHTML=`<b class="num" style="font-size:36px">${t}</b>　`+T('{0} 鏢內無法結鏢（{1}）。',d,RULES[S.rule]);return}
   const groups=[1,2,3].filter(k=>k<=d).map(k=>({k,items:R.map((x,i)=>({x,i})).filter(o=>o.x.r.length===k)})).filter(g=>g.items.length);
   $('lres').innerHTML=`<b class="num" style="font-size:36px">${t}</b>　${T('最少 <b>{0}</b> 鏢・共 <b>{1}</b> 種組合（{2}）',R[0].r.length,R.length,RULES[S.rule])}
     <p class="note" style="margin-top:4px">${groups.map(g=>T('{0} 鏢 {1} 種',g.k,g.items.length)).join(T('・'))}${T('。前面幾鏢順序不同視為同一組（例如 T20 S20 與 S20 T20），編號是推薦排名。')}</p>
-    <h2 style="margin:12px 0 4px">${T('推薦前 10 名')}</h2>${list(R,10)}`+
+    <h2 style="margin:12px 0 4px">${T('結鏢組合・推薦前 10 名')}</h2><ol class="routes">${R.slice(0,10).map((x,i)=>`<li class="pick" data-i="${i}"><em>#${i+1}</em>${show(x.r)}</li>`).join('')}</ol>`+
     (R.length>10?`<div class="row" style="margin-top:12px"><button id="more" style="flex:0 1 260px;margin:0 auto">${T('查看更多（其餘 {0} 種）',R.length-10)}</button></div><div id="moreBox" hidden></div>`:'');
   if(R.length>10)$('more').onclick=()=>{
     const box=$('moreBox');
     if(box.hidden){
-      box.innerHTML=groups.map(g=>{const rest=g.items.filter(o=>o.i>=10);return rest.length?`<div class="grp"><h2 style="margin:0">${T('{0} 鏢結鏢・{1} 種',g.k,rest.length)}</h2><div class="allr">${rest.map(o=>`<div><em>${o.i+1}</em>${show(o.x.r)}</div>`).join('')}</div></div>`:''}).join('');
+      box.innerHTML=groups.map(g=>{const rest=g.items.filter(o=>o.i>=10);return rest.length?`<div class="grp"><h2 style="margin:0">${T('{0} 鏢結鏢・{1} 種',g.k,rest.length)}</h2><div class="allr">${rest.map(o=>`<div class="pick" data-i="${o.i}"><em>${o.i+1}</em>${show(o.x.r)}</div>`).join('')}</div></div>`:''}).join('');
       box.hidden=false;$('more').textContent=T('收合');
     }else{box.hidden=true;box.innerHTML='';$('more').textContent=T('查看更多（其餘 {0} 種）',R.length-10)}
   };
@@ -531,7 +651,7 @@ function tab(v){
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b)tab(b.dataset.v)};
 document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>tab(b.dataset.goto));
 
-I18N.dom();drawNums();ruleNote();vis();drawStats();look();chart();toIdle();
+I18N.dom();drawNums();ruleNote();vis();drawStats();look();drawRB();chart();toIdle();
 }
 </script>
 </body>
