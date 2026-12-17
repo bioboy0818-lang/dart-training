@@ -216,7 +216,7 @@ html:lang(en) .tabs button{font-size:13px}
   </div>
   <div class="row"><button class="pri" data-goto="train" style="flex:0 1 280px;margin:0 auto">完成設定，去練習</button></div>
   <p class="note">計分方式：每鏢分數加總等於題目分數，且最後一鏢符合結鏢規則才算答對；用較多鏢數仍算對，只會提示「可精簡」。不計時：不顯示時間。計時制：記錄每題與總作答時間。倒數計時：每題時間用完自動算錯。設定會記在這台裝置上；快捷鍵 Enter 開始／送出／下一題，Backspace 退一鏢。</p>
-  <p class="note" style="text-align:center">飛鏢特訓室 測試版 V3.0</p>
+  <p class="note" style="text-align:center">飛鏢特訓室 測試版 V3.01</p>
 </section>
 
 <section id="v-stat" class="stack" hidden>
@@ -279,9 +279,9 @@ function fin(d){
 }
 /* 推薦排序權重：2026-12-17 對照常見結鏢表微調（Bull 結鏢、Bull 鋪路與 D4/D6/D2 收尾的成本調高） */
 const TP={20:0,19:.3,18:.5,17:.7,16:.8,15:1},DP={20:0,16:0,8:.4,10:.6,12:.7,18:.9,4:1.6,14:1.2,6:1.6,2:2};
-/* 位移最小：用標準靶尺寸（mm）算瞄準點；單倍可瞄內圈或外圈，取最近的 */
+/* 位移最小：用標準靶尺寸（mm）算瞄準點；單倍一律瞄外圈（較大的單倍區） */
 const ANG=n=>[20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5].indexOf(n)*Math.PI/10;
-const MM={t:[103],d:[166],s:[134.5,57.5]};
+const MM={t:[103],d:[166],s:[134.5]};
 function aims(d,rad){
   if(d.k==='db'||d.k==='bull')return[[0,0]];
   if(d.k==='sb')return[[0,rad.sb]];
@@ -575,7 +575,7 @@ function drawRB(){
     if(S.bull==='split')label(r,200,j?200:200-(R.ob+R.ib)/2,true,true);else if(j)label(r,200,200,true,true)});
   /* 路線：這一輪已射的鏢（白線）＋點選的結鏢組合（金色虛線） */
   const turn=RB.h.slice(n-(n%3||(done?(n%3||3):0)));
-  const all=[...turn,...(SEL||[])],DR={t:[(R.trpIn+R.trp)/2],d:[(R.dblIn+R.dbl)/2],s:[(R.trp+R.dblIn)/2,(R.ob+R.trpIn)/2],sb:(R.ob+R.ib)/2};
+  const all=[...turn,...(SEL||[])],DR={t:[(R.trpIn+R.trp)/2],d:[(R.dblIn+R.dbl)/2],s:[(R.trp+R.dblIn)/2],sb:(R.ob+R.ib)/2};
   const PP=all.length?spread(all,DR)[1].map(([x,y])=>[+(200+x).toFixed(2),+(200+y).toFixed(2)]):[];
   const P1=PP.slice(0,turn.length),P2=PP.slice(turn.length);
   let rt='';
