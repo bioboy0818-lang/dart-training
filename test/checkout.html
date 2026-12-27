@@ -216,7 +216,7 @@ html:lang(en) .tabs button{font-size:13px}
   </div>
   <div class="row"><button class="pri" data-goto="train" style="flex:0 1 280px;margin:0 auto">完成設定，去練習</button></div>
   <p class="note">計分方式：每鏢分數加總等於題目分數，且最後一鏢符合結鏢規則才算答對；用較多鏢數仍算對，只會提示「可精簡」。不計時：不顯示時間。計時制：記錄每題與總作答時間。倒數計時：每題時間用完自動算錯。設定會記在這台裝置上；快捷鍵 Enter 開始／送出／下一題，Backspace 退一鏢。</p>
-  <p class="note" style="text-align:center">飛鏢特訓室 測試版 V3.02</p>
+  <p class="note" style="text-align:center">飛鏢特訓室 測試版 V3.03</p>
 </section>
 
 <section id="v-stat" class="stack" hidden>
@@ -279,6 +279,8 @@ function fin(d){
 }
 /* 推薦排序權重：2026-12-17 對照常見結鏢表微調（Bull 結鏢、Bull 鋪路與 D4/D6/D2 收尾的成本調高） */
 const TP={20:0,19:.3,18:.5,17:.7,16:.8,15:1},DP={20:0,16:0,8:.4,10:.6,12:.7,18:.9,4:1.6,14:1.2,6:1.6,2:2};
+/* 指定第一名（2026-12-27 使用者核准）：D16 沒打準仍有 D8／D4 可接，比 D10 好補救；5、7 改留 D2，避免 D1 打成單倍就爆鏢 */
+const TOP={140:'T16,T20>D16',137:'T15,T20>D16',134:'T15,T19>D16',131:'T15,T18>D16',128:'T15,T17>D16',80:'T16>D16',77:'T15>D16',74:'T14>D16',71:'T13>D16',68:'T12>D16',7:'S3>D2',5:'S1>D2'};
 /* 位移最小：用標準靶尺寸（mm）算瞄準點；單倍一律瞄外圈（較大的單倍區） */
 const ANG=n=>[20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5].indexOf(n)*Math.PI/10;
 const MM={t:[103],d:[166],s:[134.5]};
@@ -311,12 +313,13 @@ let cache=new Map();
 function routes(t,maxD){
   const key=t+'|'+maxD+'|'+S.move;if(cache.has(key))return cache.get(key);
   const A=darts(),by={};A.filter(fin).forEach(f=>(by[f.v]??=[]).push(f));
+  const top=S.rule==='double'&&S.pref==='std'&&!S.move?TOP[t]:null;
   const out=[];
   (by[t]||[]).forEach(f=>out.push([f]));
   if(maxD>=2)A.forEach(a=>{const r=t-a.v;if(r>0)(by[r]||[]).forEach(f=>out.push([a,f]))});
   if(maxD>=3)for(let i=0;i<A.length;i++)for(let j=i;j<A.length;j++){const r=t-A[i].v-A[j].v;if(r>0)(by[r]||[]).forEach(f=>out.push([A[i],A[j],f]))}
   const res=out.map(r=>{const s=r.slice(0,-1).sort((x,y)=>y.v-x.v||'tdsbd'.indexOf(x.k)-'tdsbd'.indexOf(y.k));const rr=[...s,r[r.length-1]];
-    return{r:rr,c:rr.length*100+s.reduce((a,d)=>a+setupC(d),0)+finC(rr[rr.length-1])+(S.move?3*spread(rr)[0]/170:0),key:sig(rr)}}).sort((a,b)=>a.c-b.c);
+    return{r:rr,c:rr.length*100+s.reduce((a,d)=>a+setupC(d),0)+finC(rr[rr.length-1])+(S.move?3*spread(rr)[0]/170:0)-(top&&sig(rr)===top?5:0),key:sig(rr)}}).sort((a,b)=>a.c-b.c);
   cache.set(key,res);return res;
 }
 const sig=r=>r.slice(0,-1).map(d=>d.l).sort().join(',')+'>'+r[r.length-1].l;

@@ -330,6 +330,9 @@ function finC(d,out){
   if(d.k==='d')return DP[d.n]??2;
   return 1.5+(TP[d.n]??1.5);
 }
+/* 指定第一名（2026-12-27 使用者核准）：D16 沒打準仍有 D8／D4 可接，比 D10 好補救；5、7 改留 D2，避免 D1 打成單倍就爆鏢 */
+const TOP={140:'T16,T20>D16',137:'T15,T20>D16',134:'T15,T19>D16',131:'T15,T18>D16',128:'T15,T17>D16',80:'T16>D16',77:'T15>D16',74:'T14>D16',71:'T13>D16',68:'T12>D16',7:'S3>D2',5:'S1>D2'};
+const sigR=r=>r.slice(0,-1).map(d=>d.l).sort().join(',')+'>'+r[r.length-1].l;
 const RC=new Map();
 function routes(t,maxD,out){
   const key=t+'|'+maxD+'|'+out;if(RC.has(key))return RC.get(key);
@@ -340,8 +343,9 @@ function routes(t,maxD,out){
     if(maxD>=2)ALL.forEach(a=>{const r=t-a.v;if(r>0)(by[r]||[]).forEach(f=>o.push([a,f]))});
     if(maxD>=3)for(let i=0;i<ALL.length;i++)for(let j=i;j<ALL.length;j++){const r=t-ALL[i].v-ALL[j].v;if(r>0)(by[r]||[]).forEach(f=>o.push([ALL[i],ALL[j],f]))}
   }
+  const top=out==='double'?TOP[t]:null;
   const res=o.map(r=>{const s=r.slice(0,-1).sort((x,y)=>y.v-x.v);const rr=[...s,r[r.length-1]];
-    return{r:rr,c:rr.length*100+s.reduce((a,d)=>a+setupC(d),0)+finC(rr[rr.length-1],out)}}).sort((a,b)=>a.c-b.c);
+    return{r:rr,c:rr.length*100+s.reduce((a,d)=>a+setupC(d),0)+finC(rr[rr.length-1],out)-(top&&sigR(rr)===top?5:0)}}).sort((a,b)=>a.c-b.c);
   RC.set(key,res);return res;
 }
 const minDarts=(t,out)=>{for(let k=1;k<=3;k++)if(routes(t,k,out).length)return k;return 0};
